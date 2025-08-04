@@ -2,10 +2,13 @@
 #include <iostream>
 #include <format>
 #include <string>
+#include <fstream>
+#include <mutex>
 
 inline bool debug = false;
 
 FILE* stream = nullptr;
+std::mutex logMutex;
 
 void stopfnlogs() {
     freopen_s(&stream, "NUL", "w", stdout);
@@ -41,7 +44,17 @@ void UELog(const char* category, LogLevel level, const std::string& format, Args
     if (level == LogLevel::Debug && !debug) return;
 
     std::string formatted = std::vformat(format, std::make_format_args(args...));
-    std::cout << std::format("{}: {}{}\n", category, LogLevelToString(level), formatted);
+    std::string finalLog = std::format("{}: {}{}", category, LogLevelToString(level), formatted);
+    std::cout << finalLog << "\n";
+
+    {
+        std::lock_guard<std::mutex> lock(logMutex);
+        std::ofstream logFile("jungle.log", std::ios::app);
+        if (logFile.is_open()) {
+            logFile << finalLog << "\n";
+        }
+    }
+
     stopfnlogs();
 }
 

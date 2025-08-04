@@ -26,9 +26,9 @@ DWORD WINAPI MainThread(LPVOID)
 
     Sleep(5000);
 
-    GameMode::HookAll();
     Controller::HookAll();
     Misc::HookAll();
+    GameMode::HookAll();
 
     *(bool*)imagebase(0x804b659) = false; // GIsClient
 

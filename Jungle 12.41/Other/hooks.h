@@ -13,7 +13,7 @@ std::uintptr_t imagebase(std::uintptr_t rva) {
 }
 
 namespace Offsetts {
-	inline uint64_t ReadyToStartMatch = imagebase(0x18ebda0);
+	inline uint64_t ReadyToStartMatch = imagebase(0x4640A30);
 	inline uint64_t SpawnDefaultPawnFor = imagebase(0x18f6250);
 	inline uint64_t ServerAcknowledgePossession = imagebase(0x660750);
 	inline uint64_t HandleStartingNewPlayer = imagebase(0x1e108a0);
