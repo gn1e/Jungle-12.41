@@ -42,7 +42,7 @@ public:
 	void ExecuteUbergraph_RadialPickerItem(int32 EntryPoint);
 	void Construct();
 	void SetImageAndLabelContent(const class FText& Text, TSoftObjectPtr<class UTexture2D> Icon, const struct FSlateBrush& Brush, bool Option_Enabled, int32 RadialItemIndex);
-	void SetSelected(bool IsSelected);
+	void SetSelected(bool Isselected);
 	void SetItemContent(class UFortItem* Item, bool Option_Enabled, int32 Radial_Item_Index);
 	void SetShowImageAndLabel(bool ShowImageAndLabel);
 	struct FEventReply OnMouseButtonDown(const struct FGeometry& MyGeometry, const struct FPointerEvent& MouseEvent);

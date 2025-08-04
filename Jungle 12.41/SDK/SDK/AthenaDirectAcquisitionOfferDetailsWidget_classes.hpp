@@ -90,25 +90,6 @@ public:
 	TArray<struct FFortItemQuantityPair>          SortedItemQuantities;                              // 0x08F8(0x0010)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance)
 
 public:
-	void UpdateCamera();
-	void UpdatePreviewButton();
-	void UpdateViewedItem(class UFortItem* ViewedItem);
-	void DeclinePurchase();
-	void ExecutePurchase();
-	void UpdateCatalogOfferName();
-	void UpdateItemList();
-	void SetupSaleInfo(bool bHasSale, const class FString& BannerOverrideTag, const class FText& NormalPrice, bool bHasBattlePassStars, int32 NumOfBattlePassStars);
-	void UpdateSaleStatus();
-	void UpdatePurchaseQuantity();
-	void UpdateAvailability();
-	void Update_Locked_Information();
-	void AttemptPurchase();
-	void HandlePurchaseOfferComplete(bool Success, TArray<struct FPurchasedItemInfo>& PurchasedItems, const class FString& OfferId);
-	void SetupPrice(class UWidget* PriceContainer, class UTextBlock* NormalPriceText, class UWidget* SalePriceContainer, class UTextBlock* SalePriceText, class UImage* CurrencyImage);
-	void PopDetails();
-	void HandleBack(bool* PassThrough);
-	void UpdateFromOffer();
-	void BP_OnActivated();
 	void BndEvt__PurchaseButton_K2Node_ComponentBoundEvent_2_CommonButtonClicked__DelegateSignature(class UCommonButton* Button);
 	void Construct();
 	void OnUpdateStatus();
@@ -135,6 +116,25 @@ public:
 	void BndEvt__ItemRewardsTIleView2_K2Node_ComponentBoundEvent_8_OnListEntryGeneratedDynamic__DelegateSignature(class UUserWidget* Widget);
 	void BndEvt__CloseButton_K2Node_ComponentBoundEvent_6_CommonButtonClicked__DelegateSignature(class UCommonButton* Button);
 	void ExecuteUbergraph_AthenaDirectAcquisitionOfferDetailsWidget(int32 EntryPoint);
+	void BP_OnActivated();
+	void UpdateFromOffer();
+	void HandleBack(bool* PassThrough);
+	void PopDetails();
+	void SetupPrice(class UWidget* PriceContainer, class UTextBlock* NormalPriceText, class UWidget* SalePriceContainer, class UTextBlock* SalePriceText, class UImage* CurrencyImage);
+	void HandlePurchaseOfferComplete(bool Success, TArray<struct FPurchasedItemInfo>& PurchasedItems, const class FString& OfferId);
+	void AttemptPurchase();
+	void Update_Locked_Information();
+	void UpdateAvailability();
+	void UpdatePurchaseQuantity();
+	void UpdateSaleStatus();
+	void SetupSaleInfo(bool bHasSale, const class FString& BannerOverrideTag, const class FText& NormalPrice, bool bHasBattlePassStars, int32 NumOfBattlePassStars);
+	void UpdateItemList();
+	void UpdateCatalogOfferName();
+	void ExecutePurchase();
+	void DeclinePurchase();
+	void UpdateViewedItem(class UFortItem* ViewedItem);
+	void UpdatePreviewButton();
+	void UpdateCamera();
 	void CanGiftOffer(EOfferPurchaseError* Result);
 	void UpdateFromOffer_RefreshButtons();
 	void Owned_Bundle_Item_Count(int32* Owned_Items, int32* UnOwned_Items, bool* bNoneOwned, bool* bAllOwned);

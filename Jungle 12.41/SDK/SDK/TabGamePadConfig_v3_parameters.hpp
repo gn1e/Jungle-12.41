@@ -11,9 +11,9 @@
 #include "Basic.hpp"
 
 #include "InputCore_structs.hpp"
+#include "FortRadioButtonItemStruct_structs.hpp"
 #include "CommonInput_structs.hpp"
 #include "FortniteGame_structs.hpp"
-#include "FortRadioButtonItemStruct_structs.hpp"
 
 
 namespace SDK::Params

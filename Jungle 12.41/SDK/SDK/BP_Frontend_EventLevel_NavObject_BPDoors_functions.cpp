@@ -141,6 +141,20 @@ void ABP_Frontend_EventLevel_NavObject_BPDoors_C::ReceiveActorBeginCursorOver()
 }
 
 
+// Function BP_Frontend_EventLevel_NavObject_BPDoors.BP_Frontend_EventLevel_NavObject_BPDoors_C.ReceiveBeginPlay
+// (Event, Protected, BlueprintEvent)
+
+void ABP_Frontend_EventLevel_NavObject_BPDoors_C::ReceiveBeginPlay()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BP_Frontend_EventLevel_NavObject_BPDoors_C", "ReceiveBeginPlay");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
 // Function BP_Frontend_EventLevel_NavObject_BPDoors.BP_Frontend_EventLevel_NavObject_BPDoors_C.FadeGlint__UpdateFunc
 // (BlueprintEvent)
 
@@ -228,20 +242,6 @@ void ABP_Frontend_EventLevel_NavObject_BPDoors_C::SetBattlePassVisualState(bool 
 	Parms.Purchased = Purchased;
 
 	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function BP_Frontend_EventLevel_NavObject_BPDoors.BP_Frontend_EventLevel_NavObject_BPDoors_C.ReceiveBeginPlay
-// (Event, Protected, BlueprintEvent)
-
-void ABP_Frontend_EventLevel_NavObject_BPDoors_C::ReceiveBeginPlay()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BP_Frontend_EventLevel_NavObject_BPDoors_C", "ReceiveBeginPlay");
-
-	UObject::ProcessEvent(Func, nullptr);
 }
 
 }

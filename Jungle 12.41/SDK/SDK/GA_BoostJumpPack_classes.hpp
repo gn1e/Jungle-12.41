@@ -14,9 +14,9 @@
 #include "Engine_structs.hpp"
 #include "GameplayTags_structs.hpp"
 #include "GameplayAbilities_structs.hpp"
+#include "Enum_BoostJumpStates_structs.hpp"
 #include "FortniteGame_structs.hpp"
 #include "FortniteGame_classes.hpp"
-#include "Enum_BoostJumpStates_structs.hpp"
 
 
 namespace SDK

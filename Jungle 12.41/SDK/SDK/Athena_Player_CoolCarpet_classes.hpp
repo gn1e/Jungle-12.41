@@ -10,10 +10,10 @@
 
 #include "Basic.hpp"
 
-#include "PopOutStates_structs.hpp"
 #include "GameplayAbilities_structs.hpp"
-#include "Athena_Player_SneakySnowmanV2_classes.hpp"
 #include "Engine_structs.hpp"
+#include "PopOutStates_structs.hpp"
+#include "Athena_Player_SneakySnowmanV2_classes.hpp"
 
 
 namespace SDK
@@ -103,8 +103,8 @@ public:
 	void OnRep_MatInt();
 	void OnRep_PopState();
 	void MovementUpdated(float DeltaSeconds, const struct FVector& OldLocation, const struct FVector& OldVelocity);
-	void JustAttached();
 	void Wobble(float Strength, bool MoveUpAndDown);
+	void JustAttached();
 	void OnGaveSneakySnowman();
 	void ReceiveBeginPlay();
 	void OnWeaponChange();

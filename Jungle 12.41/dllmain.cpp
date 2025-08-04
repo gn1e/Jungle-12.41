@@ -18,25 +18,36 @@ DWORD WINAPI MainThread(LPVOID)
         stopfnlogs();
     }
 
-    if (MH_Initialize() == MH_OK) {
-        UE_LOG(LogInit, Log, "MinHook initialized successfully.");
-    }
-    else {
+    if (MH_Initialize() != MH_OK) {
         UE_LOG(LogInit, Error, "MinHook initialization failed.");
         return 1;
     }
+    UE_LOG(LogInit, Log, "MinHook initialized successfully.");
 
     GameMode::HookAll();
     Controller::HookAll();
     Misc::HookAll();
-    //*(bool*)getoffset(0x66637e5) = false; // GIsClient
+
     UE_LOG(LogHooks, Log, "All hooks installed.");
 
-    ((UKismetSystemLibrary*)UKismetSystemLibrary::StaticClass()->DefaultObject)->ExecuteConsoleCommand(UWorld::GetWorld(), L"open Apollo_Terrain", nullptr);
+    while (!UWorld::GetWorld()) {
+        UE_LOG(LogLevelLoad, Error, "UWorld Doesnt Exist!");
+        Sleep(100); // wait
+    }
+
+    auto kismetDefault = UKismetSystemLibrary::StaticClass()->DefaultObject;
+    if (!kismetDefault) {
+        UE_LOG(LogLevelLoad, Error, "UKismetSystemLibrary DefaultObject is null!!");
+        return 1;
+    }
+
+
+    UKismetSystemLibrary::ExecuteConsoleCommand(UWorld::GetWorld(), L"open Apollo_Terrain", nullptr);
     UE_LOG(LogLevelLoad, Log, "Level is loading...");
 
     return 1;
 }
+
 
 BOOL APIENTRY DllMain(HMODULE hModule, DWORD ul_reason_for_call, LPVOID)
 {

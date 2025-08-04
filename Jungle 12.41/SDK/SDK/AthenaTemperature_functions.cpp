@@ -17,21 +17,21 @@
 namespace SDK
 {
 
-// Function AthenaTemperature.AthenaTemperature_C.ExecuteUbergraph_AthenaTemperature
-// (Final, UbergraphFunction)
+// Function AthenaTemperature.AthenaTemperature_C.ShowTemperatureChanged
+// (Public, BlueprintCallable, BlueprintEvent)
 // Parameters:
-// int32                                   EntryPoint                                             (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+// bool                                    bShowTemperature                                       (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor)
 
-void UAthenaTemperature_C::ExecuteUbergraph_AthenaTemperature(int32 EntryPoint)
+void UAthenaTemperature_C::ShowTemperatureChanged(bool bShowTemperature)
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("AthenaTemperature_C", "ExecuteUbergraph_AthenaTemperature");
+		Func = Class->GetFunction("AthenaTemperature_C", "ShowTemperatureChanged");
 
-	Params::AthenaTemperature_C_ExecuteUbergraph_AthenaTemperature Parms{};
+	Params::AthenaTemperature_C_ShowTemperatureChanged Parms{};
 
-	Parms.EntryPoint = EntryPoint;
+	Parms.bShowTemperature = bShowTemperature;
 
 	UObject::ProcessEvent(Func, &Parms);
 }
@@ -51,21 +51,21 @@ void UAthenaTemperature_C::Construct()
 }
 
 
-// Function AthenaTemperature.AthenaTemperature_C.ShowTemperatureChanged
-// (Public, BlueprintCallable, BlueprintEvent)
+// Function AthenaTemperature.AthenaTemperature_C.ExecuteUbergraph_AthenaTemperature
+// (Final, UbergraphFunction)
 // Parameters:
-// bool                                    bShowTemperature                                       (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor)
+// int32                                   EntryPoint                                             (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 
-void UAthenaTemperature_C::ShowTemperatureChanged(bool bShowTemperature)
+void UAthenaTemperature_C::ExecuteUbergraph_AthenaTemperature(int32 EntryPoint)
 {
 	static class UFunction* Func = nullptr;
 
 	if (Func == nullptr)
-		Func = Class->GetFunction("AthenaTemperature_C", "ShowTemperatureChanged");
+		Func = Class->GetFunction("AthenaTemperature_C", "ExecuteUbergraph_AthenaTemperature");
 
-	Params::AthenaTemperature_C_ShowTemperatureChanged Parms{};
+	Params::AthenaTemperature_C_ExecuteUbergraph_AthenaTemperature Parms{};
 
-	Parms.bShowTemperature = bShowTemperature;
+	Parms.EntryPoint = EntryPoint;
 
 	UObject::ProcessEvent(Func, &Parms);
 }

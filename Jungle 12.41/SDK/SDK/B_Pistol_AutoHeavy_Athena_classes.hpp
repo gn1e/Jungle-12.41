@@ -10,8 +10,8 @@
 
 #include "Basic.hpp"
 
-#include "Engine_structs.hpp"
 #include "B_Pistol_Auto_classes.hpp"
+#include "Engine_structs.hpp"
 
 
 namespace SDK

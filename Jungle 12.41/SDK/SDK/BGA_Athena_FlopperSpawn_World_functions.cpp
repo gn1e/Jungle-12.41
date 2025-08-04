@@ -137,6 +137,20 @@ void ABGA_Athena_FlopperSpawn_World_C::OnDeathPlayEffects(float Damage, const st
 }
 
 
+// Function BGA_Athena_FlopperSpawn_World.BGA_Athena_FlopperSpawn_World_C.ReceiveBeginPlay
+// (Event, Protected, BlueprintEvent)
+
+void ABGA_Athena_FlopperSpawn_World_C::ReceiveBeginPlay()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BGA_Athena_FlopperSpawn_World_C", "ReceiveBeginPlay");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
 // Function BGA_Athena_FlopperSpawn_World.BGA_Athena_FlopperSpawn_World_C.RandomTimeInterval
 // (Public, HasOutParams, BlueprintCallable, BlueprintEvent, BlueprintPure)
 // Parameters:
@@ -190,20 +204,6 @@ void ABGA_Athena_FlopperSpawn_World_C::ExplosionQuestProgress(class AActor* Inst
 	Parms.DamageCauser = DamageCauser;
 
 	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function BGA_Athena_FlopperSpawn_World.BGA_Athena_FlopperSpawn_World_C.ReceiveBeginPlay
-// (Event, Protected, BlueprintEvent)
-
-void ABGA_Athena_FlopperSpawn_World_C::ReceiveBeginPlay()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BGA_Athena_FlopperSpawn_World_C", "ReceiveBeginPlay");
-
-	UObject::ProcessEvent(Func, nullptr);
 }
 
 }

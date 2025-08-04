@@ -33,9 +33,9 @@ public:
 public:
 	void ExecuteUbergraph_GA_Trap_FloorJumpPadDirectional(int32 EntryPoint);
 	void PlayPlayerFX(class AFortPlayerPawn* Player, const struct FTransform& TrapTransform);
+	void K2_ActivateAbility();
 	void Targeted_9399FB2A485BD9AC6632A4B347C4BBE0(const struct FGameplayAbilityTargetDataHandle& TargetData_0, const struct FGameplayTag& ApplicationTag);
 	void Cancelled_9399FB2A485BD9AC6632A4B347C4BBE0(const struct FGameplayAbilityTargetDataHandle& TargetData_0, const struct FGameplayTag& ApplicationTag);
-	void K2_ActivateAbility();
 
 public:
 	static class UClass* StaticClass()

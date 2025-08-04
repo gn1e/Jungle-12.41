@@ -10,10 +10,10 @@
 
 #include "Basic.hpp"
 
+#include "ECreativeTeamColor_structs.hpp"
 #include "Engine_structs.hpp"
 #include "Engine_classes.hpp"
 #include "ECreativeColorSetType_structs.hpp"
-#include "ECreativeTeamColor_structs.hpp"
 #include "FortniteGame_structs.hpp"
 #include "EAwardScoreType_structs.hpp"
 

@@ -10,12 +10,12 @@
 
 #include "Basic.hpp"
 
-#include "Enum_Athena_Lock_structs.hpp"
 #include "CoreUObject_structs.hpp"
 #include "Engine_structs.hpp"
 #include "GameplayTags_structs.hpp"
 #include "BGA_Athena_Lock_Parent_classes.hpp"
 #include "FortniteGame_structs.hpp"
+#include "Enum_Athena_Lock_structs.hpp"
 
 
 namespace SDK

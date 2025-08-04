@@ -11,9 +11,9 @@
 #include "Basic.hpp"
 
 #include "Engine_structs.hpp"
+#include "GA_ThrowConsumable_classes.hpp"
 #include "GameplayAbilities_structs.hpp"
 #include "GameplayTags_structs.hpp"
-#include "GA_ThrowConsumable_classes.hpp"
 
 
 namespace SDK

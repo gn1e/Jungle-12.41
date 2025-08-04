@@ -288,8 +288,10 @@ namespace UC
 
 	public:
 		inline void ResizeTo(int32_t NewMax)
-		{
-			Data = (ArrayElementType*)FMemory::Realloc(Data, (MaxElements = NewMax) * sizeof(ArrayElementType));
+		{//ai generated bcuz fmgnio is pro
+			size_t alignment = alignof(ArrayElementType);
+			Data = (ArrayElementType*)FMemory::Realloc(Data, NewMax * sizeof(ArrayElementType), alignment);
+
 		}
 
 		/* Adds to the array if there is still space for one more element */

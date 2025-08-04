@@ -37,6 +37,20 @@ void AB_Minigun_Athena_C::ExecuteUbergraph_B_Minigun_Athena(int32 EntryPoint)
 }
 
 
+// Function B_Minigun_Athena.B_Minigun_Athena_C.K2_OnUnEquip
+// (Event, Public, BlueprintEvent)
+
+void AB_Minigun_Athena_C::K2_OnUnEquip()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("B_Minigun_Athena_C", "K2_OnUnEquip");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
 // Function B_Minigun_Athena.B_Minigun_Athena_C.BarrelOverheatFXandSound
 // (BlueprintCallable, BlueprintEvent)
 
@@ -60,6 +74,20 @@ void AB_Minigun_Athena_C::OnStartOverheated()
 
 	if (Func == nullptr)
 		Func = Class->GetFunction("B_Minigun_Athena_C", "OnStartOverheated");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function B_Minigun_Athena.B_Minigun_Athena_C.OnWeaponAttached
+// (Event, Public, BlueprintEvent)
+
+void AB_Minigun_Athena_C::OnWeaponAttached()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("B_Minigun_Athena_C", "OnWeaponAttached");
 
 	UObject::ProcessEvent(Func, nullptr);
 }
@@ -107,6 +135,26 @@ void AB_Minigun_Athena_C::OnAmmoCountChanged()
 }
 
 
+// Function B_Minigun_Athena.B_Minigun_Athena_C.OnInitCosmeticAlterations
+// (Event, Protected, BlueprintEvent)
+// Parameters:
+// const struct FFortCosmeticModification& CosmeticMod                                            (BlueprintVisible, BlueprintReadOnly, Parm)
+
+void AB_Minigun_Athena_C::OnInitCosmeticAlterations(const struct FFortCosmeticModification& CosmeticMod)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("B_Minigun_Athena_C", "OnInitCosmeticAlterations");
+
+	Params::B_Minigun_Athena_C_OnInitCosmeticAlterations Parms{};
+
+	Parms.CosmeticMod = std::move(CosmeticMod);
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
 // Function B_Minigun_Athena.B_Minigun_Athena_C.OnChargeDown
 // (Event, Protected, BlueprintEvent)
 
@@ -132,6 +180,28 @@ void AB_Minigun_Athena_C::OnChargeUp()
 		Func = Class->GetFunction("B_Minigun_Athena_C", "OnChargeUp");
 
 	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function B_Minigun_Athena.B_Minigun_Athena_C.OnPlayWeaponFireFX
+// (BlueprintCosmetic, Event, Protected, BlueprintEvent)
+// Parameters:
+// bool                                    bPersistentFire                                        (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor)
+// bool                                    bSecondaryFire                                         (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor)
+
+void AB_Minigun_Athena_C::OnPlayWeaponFireFX(bool bPersistentFire, bool bSecondaryFire)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("B_Minigun_Athena_C", "OnPlayWeaponFireFX");
+
+	Params::B_Minigun_Athena_C_OnPlayWeaponFireFX Parms{};
+
+	Parms.bPersistentFire = bPersistentFire;
+	Parms.bSecondaryFire = bSecondaryFire;
+
+	UObject::ProcessEvent(Func, &Parms);
 }
 
 
@@ -163,6 +233,20 @@ void AB_Minigun_Athena_C::SpinAudioVolumeTimeline__FinishedFunc()
 }
 
 
+// Function B_Minigun_Athena.B_Minigun_Athena_C.UserConstructionScript
+// (Event, Public, BlueprintCallable, BlueprintEvent)
+
+void AB_Minigun_Athena_C::UserConstructionScript()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("B_Minigun_Athena_C", "UserConstructionScript");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
 // Function B_Minigun_Athena.B_Minigun_Athena_C.CurrentScalarValue
 // (Public, HasOutParams, BlueprintCallable, BlueprintEvent, BlueprintPure)
 // Parameters:
@@ -180,90 +264,6 @@ float AB_Minigun_Athena_C::CurrentScalarValue()
 	UObject::ProcessEvent(Func, &Parms);
 
 	return Parms.ReturnValue;
-}
-
-
-// Function B_Minigun_Athena.B_Minigun_Athena_C.K2_OnUnEquip
-// (Event, Public, BlueprintEvent)
-
-void AB_Minigun_Athena_C::K2_OnUnEquip()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("B_Minigun_Athena_C", "K2_OnUnEquip");
-
-	UObject::ProcessEvent(Func, nullptr);
-}
-
-
-// Function B_Minigun_Athena.B_Minigun_Athena_C.OnWeaponAttached
-// (Event, Public, BlueprintEvent)
-
-void AB_Minigun_Athena_C::OnWeaponAttached()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("B_Minigun_Athena_C", "OnWeaponAttached");
-
-	UObject::ProcessEvent(Func, nullptr);
-}
-
-
-// Function B_Minigun_Athena.B_Minigun_Athena_C.OnInitCosmeticAlterations
-// (Event, Protected, BlueprintEvent)
-// Parameters:
-// const struct FFortCosmeticModification& CosmeticMod                                            (BlueprintVisible, BlueprintReadOnly, Parm)
-
-void AB_Minigun_Athena_C::OnInitCosmeticAlterations(const struct FFortCosmeticModification& CosmeticMod)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("B_Minigun_Athena_C", "OnInitCosmeticAlterations");
-
-	Params::B_Minigun_Athena_C_OnInitCosmeticAlterations Parms{};
-
-	Parms.CosmeticMod = std::move(CosmeticMod);
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function B_Minigun_Athena.B_Minigun_Athena_C.OnPlayWeaponFireFX
-// (BlueprintCosmetic, Event, Protected, BlueprintEvent)
-// Parameters:
-// bool                                    bPersistentFire                                        (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor)
-// bool                                    bSecondaryFire                                         (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor)
-
-void AB_Minigun_Athena_C::OnPlayWeaponFireFX(bool bPersistentFire, bool bSecondaryFire)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("B_Minigun_Athena_C", "OnPlayWeaponFireFX");
-
-	Params::B_Minigun_Athena_C_OnPlayWeaponFireFX Parms{};
-
-	Parms.bPersistentFire = bPersistentFire;
-	Parms.bSecondaryFire = bSecondaryFire;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function B_Minigun_Athena.B_Minigun_Athena_C.UserConstructionScript
-// (Event, Public, BlueprintCallable, BlueprintEvent)
-
-void AB_Minigun_Athena_C::UserConstructionScript()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("B_Minigun_Athena_C", "UserConstructionScript");
-
-	UObject::ProcessEvent(Func, nullptr);
 }
 
 }

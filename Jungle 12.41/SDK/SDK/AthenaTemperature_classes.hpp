@@ -26,9 +26,9 @@ public:
 	struct FPointerToUberGraphFrame               UberGraphFrame;                                    // 0x0268(0x0008)(ZeroConstructor, Transient, DuplicateTransient)
 
 public:
-	void ExecuteUbergraph_AthenaTemperature(int32 EntryPoint);
-	void Construct();
 	void ShowTemperatureChanged(bool bShowTemperature);
+	void Construct();
+	void ExecuteUbergraph_AthenaTemperature(int32 EntryPoint);
 
 public:
 	static class UClass* StaticClass()

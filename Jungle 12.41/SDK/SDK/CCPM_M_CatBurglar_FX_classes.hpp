@@ -11,8 +11,8 @@
 #include "Basic.hpp"
 
 #include "Engine_structs.hpp"
-#include "FortniteGame_structs.hpp"
 #include "CCPM_Base_classes.hpp"
+#include "FortniteGame_structs.hpp"
 
 
 namespace SDK

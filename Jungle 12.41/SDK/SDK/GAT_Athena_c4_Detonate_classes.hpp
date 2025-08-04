@@ -12,8 +12,8 @@
 
 #include "Engine_structs.hpp"
 #include "GameplayTags_structs.hpp"
-#include "GAT_TriggeredAbility_classes.hpp"
 #include "FortniteGame_structs.hpp"
+#include "GAT_TriggeredAbility_classes.hpp"
 
 
 namespace SDK

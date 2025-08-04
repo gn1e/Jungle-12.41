@@ -14,8 +14,8 @@
 #include "GameplayAbilities_structs.hpp"
 #include "CoreUObject_structs.hpp"
 #include "Engine_structs.hpp"
-#include "GAT_CommandoActiveAbility_classes.hpp"
 #include "FortniteGame_structs.hpp"
+#include "GAT_CommandoActiveAbility_classes.hpp"
 
 
 namespace SDK
@@ -126,6 +126,7 @@ public:
 	void ExecuteUbergraph_GA_Commando_FragGrenade_WithTrajectory(int32 EntryPoint);
 	void ServerSpawnProjectile();
 	void TossGrenade();
+	void K2_ActivateAbility();
 	void CleanupTrajectoryDisplay();
 	void K2_OnEndAbility(bool bWasCancelled);
 	void OnAbilityInputReleased();
@@ -143,7 +144,6 @@ public:
 	void SetupDummyProjectile();
 	void UpdateTrajectorySpline();
 	void SpawnFragGrenade(class UClass* ProjectileClass_0, struct FVector& SpawnLocation, const struct FRotator& InputPin, const struct FFortGameplayEffectContainerSpec& EffectContainerSpecToApplyOnExplode, float InitialSpeed, float GravityScale_0);
-	void K2_ActivateAbility();
 	void ActiveAbilitySetup(class UAbilitySystemComponent* AbilitySystemIn, class UAbilitySystemComponent** AbilitySystemOut);
 
 	void SpawnLocationAndRotation(struct FVector* OutLoc, struct FRotator* OutRot) const;

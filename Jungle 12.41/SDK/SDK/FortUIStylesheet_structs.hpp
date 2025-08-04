@@ -10,8 +10,8 @@
 
 #include "Basic.hpp"
 
-#include "FortniteGame_structs.hpp"
 #include "FortUITheme_structs.hpp"
+#include "FortniteGame_structs.hpp"
 #include "CoreUObject_structs.hpp"
 
 

@@ -30,6 +30,8 @@ public:
 	class AFortPlayerPawn*                        CachedPawn;                                        // 0x07D8(0x0008)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnTemplate, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 
 public:
+	void ReceiveTick(float DeltaSeconds);
+	void ExecuteUbergraph_FortnitePartyHeroSelect_Camera(int32 EntryPoint);
 	void HandleMousePress();
 	void HandleMouseRelease();
 	void InpActEvt_LeftMouseButton_K2Node_InputKeyEvent_3(const struct FKey& Key);
@@ -38,8 +40,6 @@ public:
 	void InpActEvt_RightMouseButton_K2Node_InputKeyEvent_0(const struct FKey& Key);
 	void OnActivated(class AFortPlayerController* PlayerController);
 	void OnDeactivated(class AFortPlayerController* PlayerController);
-	void ReceiveTick(float DeltaSeconds);
-	void ExecuteUbergraph_FortnitePartyHeroSelect_Camera(int32 EntryPoint);
 
 public:
 	static class UClass* StaticClass()

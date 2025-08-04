@@ -58,10 +58,10 @@ public:
 	void OnDamageServer(float Damage, const struct FGameplayTagContainer& DamageTags, const struct FVector& Momentum, const struct FHitResult& HitInfo, class AController* InstigatedBy, class AActor* DamageCauser, const struct FGameplayEffectContextHandle& EffectContext);
 	void SpawnJumpingFish();
 	void OnDeathPlayEffects(float Damage, const struct FGameplayTagContainer& DamageTags, const struct FVector& Momentum, const struct FHitResult& HitInfo, class AFortPawn* InstigatedBy, class AActor* DamageCauser, const struct FGameplayEffectContextHandle& EffectContext);
+	void ReceiveBeginPlay();
 	float RandomTimeInterval();
 	void OnRep_FortWaterBody();
 	void ExplosionQuestProgress(class AActor* Instigator_0, class AActor* DamageCauser);
-	void ReceiveBeginPlay();
 
 public:
 	static class UClass* StaticClass()

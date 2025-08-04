@@ -10,10 +10,10 @@
 
 #include "Basic.hpp"
 
+#include "TimeSynth_TrackPlayStates_structs.hpp"
 #include "Engine_structs.hpp"
 #include "Engine_classes.hpp"
 #include "TimeSynth_structs.hpp"
-#include "TimeSynth_TrackPlayStates_structs.hpp"
 
 
 namespace SDK

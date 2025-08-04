@@ -10,9 +10,9 @@
 
 #include "Basic.hpp"
 
-#include "GAB_Emote_Generic_classes.hpp"
 #include "Engine_structs.hpp"
 #include "FortniteGame_structs.hpp"
+#include "GAB_Emote_Generic_classes.hpp"
 
 
 namespace SDK

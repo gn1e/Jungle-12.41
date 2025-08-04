@@ -84,6 +84,7 @@ public:
 	void SetMyTeam(uint8 Team_0);
 	void OnInstigatorDied(class AActor* DamagedActor, float Damage, class AController* InstigatedBy, class AActor* DamageCauser, const struct FVector& HitLocation, class UPrimitiveComponent* FHitComponent, class FName BoneName, const struct FVector& Momentum);
 	void Pushback(const struct FVector& V);
+	void StopSim(const struct FHitResult& Hit);
 	void BndEvt__FortWaterInteraction_K2Node_ComponentBoundEvent_4_WaterInteractionOnEnterWater__DelegateSignature(class AFortWaterBodyActor* WaterBody, class UFortWaterInteractionComponent* WaterInteractionComponent, bool bIsFirstBody);
 	void ResetExplosionTimer();
 	void Damaged(class AActor* DamagedActor, float Damage, class AController* InstigatedBy, class AActor* DamageCauser, const struct FVector& HitLocation, class UPrimitiveComponent* FHitComponent, class FName BoneName, const struct FVector& Momentum);
@@ -109,10 +110,9 @@ public:
 	void Launch(const struct FVector& LaunchSource, float Amount);
 	void CheckLOSAgain(class AActor* ActorToCheckLOSAgainst);
 	void FilterByLOS(TArray<class AActor*>& _Array, TArray<class AActor*>* _Result);
+	void Init(const struct FVector& GravHitNormal_0);
 	bool Is_in_Infiltration_Mode();
 	void GetAllPawns(TArray<class AActor*>& _Array, TArray<class AActor*>* _Result);
-	void StopSim(const struct FHitResult& Hit);
-	void Init(const struct FVector& GravHitNormal_0);
 
 	bool BlueprintCanInteract(const class AFortPawn* InteractingPawn, const EInteractionBeingAttempted InteractionBeingAttempted, const ETInteractionType InteractionType) const;
 	class FText BlueprintGetInteractionString(const class AFortPawn* InteractingPawn, const EInteractionBeingAttempted InteractionBeingAttempted) const;

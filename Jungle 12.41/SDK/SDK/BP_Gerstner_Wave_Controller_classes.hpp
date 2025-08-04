@@ -10,14 +10,14 @@
 
 #include "Basic.hpp"
 
+#include "WaterQualityLevel_structs.hpp"
 #include "CoreUObject_structs.hpp"
 #include "Engine_structs.hpp"
 #include "Engine_classes.hpp"
-#include "WaterQualityLevel_structs.hpp"
 #include "OverrideVectorParam_structs.hpp"
-#include "Water_structs.hpp"
-#include "WaveParams_structs.hpp"
 #include "WaveSpectrumSettings_structs.hpp"
+#include "WaveParams_structs.hpp"
+#include "Water_structs.hpp"
 #include "OverrideScalarParam_structs.hpp"
 
 
@@ -38,7 +38,7 @@ public:
 	int32                                         MaxWavesPerWaterBody;                              // 0x023C(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	struct FWaveSpectrumSettings                  Wave_Generation_Spectrum;                          // 0x0240(0x0048)(Edit, BlueprintVisible, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	struct FRandomStream                          Seed;                                              // 0x0288(0x0008)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, NoDestructor)
-	float                                         LastAlpha;                                         // 0x0290(0x0004)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	float                                         lastalpha;                                         // 0x0290(0x0004)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	float                                         Detail_Normal_Intensity;                           // 0x0294(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	float                                         Detail_Normal_Scale;                               // 0x0298(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	uint8                                         Pad_29C[0x4];                                      // 0x029C(0x0004)(Fixing Size After Last Property [ Dumper-8 ])

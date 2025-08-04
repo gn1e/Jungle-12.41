@@ -12,10 +12,10 @@
 
 #include "CoreUObject_structs.hpp"
 #include "Engine_structs.hpp"
-#include "BL_HeldState_structs.hpp"
 #include "FortniteGame_structs.hpp"
 #include "GameplayAbilities_structs.hpp"
 #include "GameplayTags_structs.hpp"
+#include "BL_HeldState_structs.hpp"
 
 
 namespace SDK::Params

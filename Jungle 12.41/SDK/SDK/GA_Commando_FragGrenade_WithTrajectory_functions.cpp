@@ -65,6 +65,20 @@ void UGA_Commando_FragGrenade_WithTrajectory_C::TossGrenade()
 }
 
 
+// Function GA_Commando_FragGrenade_WithTrajectory.GA_Commando_FragGrenade_WithTrajectory_C.K2_ActivateAbility
+// (Event, Protected, BlueprintEvent)
+
+void UGA_Commando_FragGrenade_WithTrajectory_C::K2_ActivateAbility()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("GA_Commando_FragGrenade_WithTrajectory_C", "K2_ActivateAbility");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
 // Function GA_Commando_FragGrenade_WithTrajectory.GA_Commando_FragGrenade_WithTrajectory_C.CleanupTrajectoryDisplay
 // (BlueprintCallable, BlueprintEvent)
 
@@ -376,20 +390,6 @@ void UGA_Commando_FragGrenade_WithTrajectory_C::SpawnFragGrenade(class UClass* P
 	UObject::ProcessEvent(Func, &Parms);
 
 	SpawnLocation = std::move(Parms.SpawnLocation);
-}
-
-
-// Function GA_Commando_FragGrenade_WithTrajectory.GA_Commando_FragGrenade_WithTrajectory_C.K2_ActivateAbility
-// (Event, Protected, BlueprintEvent)
-
-void UGA_Commando_FragGrenade_WithTrajectory_C::K2_ActivateAbility()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("GA_Commando_FragGrenade_WithTrajectory_C", "K2_ActivateAbility");
-
-	UObject::ProcessEvent(Func, nullptr);
 }
 
 

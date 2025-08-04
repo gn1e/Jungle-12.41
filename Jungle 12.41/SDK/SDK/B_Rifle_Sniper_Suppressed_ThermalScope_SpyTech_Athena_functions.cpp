@@ -79,6 +79,26 @@ void AB_Rifle_Sniper_Suppressed_ThermalScope_SpyTech_Athena_C::PlayScopePP()
 }
 
 
+// Function B_Rifle_Sniper_Suppressed_ThermalScope_SpyTech_Athena.B_Rifle_Sniper_Suppressed_ThermalScope_SpyTech_Athena_C.OnSetTargeting
+// (Event, Public, BlueprintEvent)
+// Parameters:
+// bool                                    bNewIsTargeting                                        (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor)
+
+void AB_Rifle_Sniper_Suppressed_ThermalScope_SpyTech_Athena_C::OnSetTargeting(bool bNewIsTargeting)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("B_Rifle_Sniper_Suppressed_ThermalScope_SpyTech_Athena_C", "OnSetTargeting");
+
+	Params::B_Rifle_Sniper_Suppressed_ThermalScope_SpyTech_Athena_C_OnSetTargeting Parms{};
+
+	Parms.bNewIsTargeting = bNewIsTargeting;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
 // Function B_Rifle_Sniper_Suppressed_ThermalScope_SpyTech_Athena.B_Rifle_Sniper_Suppressed_ThermalScope_SpyTech_Athena_C.ScalePlayerThermal__UpdateFunc
 // (BlueprintEvent)
 
@@ -104,26 +124,6 @@ void AB_Rifle_Sniper_Suppressed_ThermalScope_SpyTech_Athena_C::ScalePlayerTherma
 		Func = Class->GetFunction("B_Rifle_Sniper_Suppressed_ThermalScope_SpyTech_Athena_C", "ScalePlayerThermal__FinishedFunc");
 
 	UObject::ProcessEvent(Func, nullptr);
-}
-
-
-// Function B_Rifle_Sniper_Suppressed_ThermalScope_SpyTech_Athena.B_Rifle_Sniper_Suppressed_ThermalScope_SpyTech_Athena_C.OnSetTargeting
-// (Event, Public, BlueprintEvent)
-// Parameters:
-// bool                                    bNewIsTargeting                                        (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor)
-
-void AB_Rifle_Sniper_Suppressed_ThermalScope_SpyTech_Athena_C::OnSetTargeting(bool bNewIsTargeting)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("B_Rifle_Sniper_Suppressed_ThermalScope_SpyTech_Athena_C", "OnSetTargeting");
-
-	Params::B_Rifle_Sniper_Suppressed_ThermalScope_SpyTech_Athena_C_OnSetTargeting Parms{};
-
-	Parms.bNewIsTargeting = bNewIsTargeting;
-
-	UObject::ProcessEvent(Func, &Parms);
 }
 
 }

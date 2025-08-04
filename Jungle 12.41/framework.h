@@ -3,6 +3,7 @@
 #include <iostream>
 #include <vector>
 #include <memory>
+#include "./Other/hooks.h"
 #include <thread>
 #include <intrin.h>
 #include <stdint.h>
@@ -30,7 +31,7 @@ std::uintptr_t Imagebase(std::uintptr_t rva) {
 	return base + rva;
 }
 
-static void (*ServerReplicateActors)(void*) = decltype(ServerReplicateActors)(__int64(Imagebase(0x1023F60)));
+static void (*ServerReplicateActors)(void*) = decltype(ServerReplicateActors)(__int64(Offsetts::ServerReplicateActors));
 
 //
 
@@ -100,20 +101,21 @@ BYTE* __fastcall ChangeGameSessionId()
 
 namespace Misc {
 	void HookAll() {
-		MH_CreateHook((LPVOID)Imagebase(0x42C3ED0), TickFlush, (void**)&TickFlushOG);
-		MH_EnableHook((LPVOID)Imagebase(0x42C3ED0));
-		MH_CreateHook((LPVOID)Imagebase(0x108d740), DispatchReqHook, (void**)&DispatchReqOG);
-		MH_EnableHook((LPVOID)Imagebase(0x108d740));
-		MH_CreateHook((LPVOID)Imagebase(0x1e23840), ChangeGameSessionId, nullptr);
-		MH_EnableHook((LPVOID)Imagebase(0x1e23840));
-		for (auto& Retone : RetOneFuncs) {
-			MH_CreateHook((LPVOID)Imagebase(Retone), ReturnOne, nullptr);
-			MH_EnableHook((LPVOID)Imagebase(Retone));
+		MH_CreateHook((LPVOID)Offsetts::TickFlush, TickFlush, (void**)&TickFlushOG);
+		MH_EnableHook((LPVOID)Offsetts::TickFlush);
+		MH_CreateHook((LPVOID)Offsetts::DispatchRequest, DispatchReqHook, (void**)&DispatchReqOG);
+		MH_EnableHook((LPVOID)Offsetts::DispatchRequest);
+		uint64_t SessionIdOffset = Offsetts::Null[3];
+		MH_CreateHook((LPVOID)SessionIdOffset, ChangeGameSessionId, nullptr);
+		MH_EnableHook((LPVOID)SessionIdOffset);
+		for (auto& addr : Offsetts::Ret) {
+			MH_CreateHook((LPVOID)addr, ReturnNull, nullptr);
+			MH_EnableHook((LPVOID)addr);
 		}
 
-		for (auto& NullFuncs : NullFuncs) {
-			MH_CreateHook((LPVOID)Imagebase(NullFuncs), ReturnNull, nullptr);
-			MH_EnableHook((LPVOID)Imagebase(NullFuncs));
+		for (auto& addr : Offsetts::Null) {
+			MH_CreateHook((LPVOID)addr, ReturnNull, nullptr);
+			MH_EnableHook((LPVOID)addr);
 		}
 	}
 }

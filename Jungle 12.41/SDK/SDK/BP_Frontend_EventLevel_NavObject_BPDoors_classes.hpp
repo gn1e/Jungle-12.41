@@ -65,13 +65,13 @@ public:
 	void ReceiveActorOnClicked(const struct FKey& ButtonPressed);
 	void ReceiveActorEndCursorOver();
 	void ReceiveActorBeginCursorOver();
+	void ReceiveBeginPlay();
 	void FadeGlint__UpdateFunc();
 	void FadeGlint__FinishedFunc();
 	void Timeline_0__UpdateFunc();
 	void Timeline_0__FinishedFunc();
 	void UserConstructionScript();
 	void SetBattlePassVisualState(bool Purchased);
-	void ReceiveBeginPlay();
 
 public:
 	static class UClass* StaticClass()

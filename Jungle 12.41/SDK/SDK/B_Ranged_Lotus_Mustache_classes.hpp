@@ -11,9 +11,9 @@
 #include "Basic.hpp"
 
 #include "GameplayAbilities_structs.hpp"
+#include "B_Ranged_Generic_Athena_classes.hpp"
 #include "CoreUObject_structs.hpp"
 #include "Engine_structs.hpp"
-#include "B_Ranged_Generic_Athena_classes.hpp"
 
 
 namespace SDK

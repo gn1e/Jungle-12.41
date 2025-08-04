@@ -10,10 +10,10 @@
 
 #include "Basic.hpp"
 
-#include "FortniteGame_structs.hpp"
 #include "MinigameButtonsStateConfiguration_structs.hpp"
 #include "MinigameButtonsState_structs.hpp"
 #include "MinigameButtonsWidgetSwitcherConfiguration_structs.hpp"
+#include "FortniteGame_structs.hpp"
 
 
 namespace SDK::Params

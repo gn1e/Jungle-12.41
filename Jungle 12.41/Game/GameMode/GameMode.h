@@ -2,7 +2,7 @@
 #include "..\..\framework.h"
 #include "..\..\Other\logger.h"
 #include "..\..\Other\globals.h"
-
+#include "..\..\Other\hooks.h"
 #define LogGameMode "LogGameMode"
 
 inline auto CreateNetDriver = (SDK::UNetDriver * (*)(SDK::UEngine*, SDK::UWorld*, SDK::FName)) (Imagebase(0x4573990));
@@ -105,9 +105,9 @@ APawn* SpawnDefaultPawnFor(AGameModeBase* GameMode, AController* NewPlayer, AAct
 
 namespace GameMode {
 	void HookAll() {
-		MH_CreateHook((LPVOID)Imagebase(0x12f4e00), ReadyToStartMatch, (void**)&ReadyToStartMatchOG);
-		MH_EnableHook((LPVOID)Imagebase(0x12f4e00));
-		MH_CreateHook((LPVOID)Imagebase(0x12fdfa0), SpawnDefaultPawnFor, nullptr);
-		MH_EnableHook((LPVOID)Imagebase(0x12fdfa0));
+		MH_CreateHook((LPVOID)Offsetts::ReadyToStartMatch, ReadyToStartMatch, (void**)&ReadyToStartMatchOG);
+		MH_EnableHook((LPVOID)Offsetts::ReadyToStartMatch);
+		MH_CreateHook((LPVOID)Offsetts::SpawnDefaultPawnFor, SpawnDefaultPawnFor, nullptr);
+		MH_EnableHook((LPVOID)Offsetts::SpawnDefaultPawnFor);
 	}
 }

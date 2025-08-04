@@ -31,9 +31,9 @@ public:
 	class UImage*                                 PromptBackground;                                  // 0x0260(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, IsPlainOldData, RepSkip, NoDestructor, PersistentInstance, HasGetValueTypeHash)
 
 public:
-	void ExecuteUbergraph_LetoFrontendJoinPrompt_Side(int32 EntryPoint);
-	void OnMouseLeave(const struct FPointerEvent& MouseEvent);
 	void OnMouseEnter(const struct FGeometry& MyGeometry, const struct FPointerEvent& MouseEvent);
+	void OnMouseLeave(const struct FPointerEvent& MouseEvent);
+	void ExecuteUbergraph_LetoFrontendJoinPrompt_Side(int32 EntryPoint);
 
 public:
 	static class UClass* StaticClass()

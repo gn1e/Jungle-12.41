@@ -10,11 +10,11 @@
 
 #include "Basic.hpp"
 
+#include "ECardinalDirection_structs.hpp"
 #include "CoreUObject_structs.hpp"
 #include "Engine_structs.hpp"
 #include "FortniteGame_structs.hpp"
 #include "FortniteGame_classes.hpp"
-#include "ECardinalDirection_structs.hpp"
 
 
 namespace SDK

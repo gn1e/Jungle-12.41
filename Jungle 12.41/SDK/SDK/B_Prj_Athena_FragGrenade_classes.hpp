@@ -10,9 +10,9 @@
 
 #include "Basic.hpp"
 
-#include "B_Prj_Athena_Grenade_Base_classes.hpp"
 #include "Engine_structs.hpp"
 #include "GameplayTags_structs.hpp"
+#include "B_Prj_Athena_Grenade_Base_classes.hpp"
 
 
 namespace SDK

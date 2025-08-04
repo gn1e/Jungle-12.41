@@ -17,305 +17,6 @@
 namespace SDK
 {
 
-// Function MainTabsScreen.MainTabsScreen_C.Determine If Any non-MTX offers are purchasable
-// (Public, HasOutParams, HasDefaults, BlueprintCallable, BlueprintEvent)
-// Parameters:
-// bool*                                   ShowBang                                               (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor)
-
-void UMainTabsScreen_C::Determine_If_Any_non_MTX_offers_are_purchasable(bool* ShowBang)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("MainTabsScreen_C", "Determine If Any non-MTX offers are purchasable");
-
-	Params::MainTabsScreen_C_Determine_If_Any_non_MTX_offers_are_purchasable Parms{};
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	if (ShowBang != nullptr)
-		*ShowBang = Parms.ShowBang;
-}
-
-
-// Function MainTabsScreen.MainTabsScreen_C.CheckDisplayCriteria
-// (Public, HasOutParams, HasDefaults, BlueprintCallable, BlueprintEvent, BlueprintPure)
-// Parameters:
-// EStoreOfferCosts                        InCustomStoreOfferCost                                 (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-// const struct FCardPackOffer&            InCardPackOffer                                        (BlueprintVisible, BlueprintReadOnly, Parm)
-// bool*                                   bPassedDisplayCriteria                                 (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor)
-
-void UMainTabsScreen_C::CheckDisplayCriteria(EStoreOfferCosts InCustomStoreOfferCost, const struct FCardPackOffer& InCardPackOffer, bool* bPassedDisplayCriteria)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("MainTabsScreen_C", "CheckDisplayCriteria");
-
-	Params::MainTabsScreen_C_CheckDisplayCriteria Parms{};
-
-	Parms.InCustomStoreOfferCost = InCustomStoreOfferCost;
-	Parms.InCardPackOffer = std::move(InCardPackOffer);
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	if (bPassedDisplayCriteria != nullptr)
-		*bPassedDisplayCriteria = Parms.bPassedDisplayCriteria;
-}
-
-
-// Function MainTabsScreen.MainTabsScreen_C.GetCustomStoreOfferCost
-// (Public, HasOutParams, BlueprintCallable, BlueprintEvent, BlueprintPure)
-// Parameters:
-// const struct FCardPackOffer&            InCardPackOffer                                        (BlueprintVisible, BlueprintReadOnly, Parm)
-// EStoreOfferCosts*                       OutCustomStoreOfferCost                                (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-
-void UMainTabsScreen_C::GetCustomStoreOfferCost(const struct FCardPackOffer& InCardPackOffer, EStoreOfferCosts* OutCustomStoreOfferCost)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("MainTabsScreen_C", "GetCustomStoreOfferCost");
-
-	Params::MainTabsScreen_C_GetCustomStoreOfferCost Parms{};
-
-	Parms.InCardPackOffer = std::move(InCardPackOffer);
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	if (OutCustomStoreOfferCost != nullptr)
-		*OutCustomStoreOfferCost = Parms.OutCustomStoreOfferCost;
-}
-
-
-// Function MainTabsScreen.MainTabsScreen_C.CheckHighestPriorityOffer
-// (Public, HasOutParams, HasDefaults, BlueprintCallable, BlueprintEvent)
-// Parameters:
-// TArray<struct FCardPackOffer>&          inOfferArray                                           (BlueprintVisible, BlueprintReadOnly, Parm, OutParm, ZeroConstructor, ReferenceParm)
-// struct FCardPackOffer*                  outPriorityOffer                                       (Parm, OutParm)
-// bool*                                   FoundOffer                                             (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor)
-
-void UMainTabsScreen_C::CheckHighestPriorityOffer(TArray<struct FCardPackOffer>& inOfferArray, struct FCardPackOffer* outPriorityOffer, bool* FoundOffer)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("MainTabsScreen_C", "CheckHighestPriorityOffer");
-
-	Params::MainTabsScreen_C_CheckHighestPriorityOffer Parms{};
-
-	Parms.inOfferArray = std::move(inOfferArray);
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	inOfferArray = std::move(Parms.inOfferArray);
-
-	if (outPriorityOffer != nullptr)
-		*outPriorityOffer = std::move(Parms.outPriorityOffer);
-
-	if (FoundOffer != nullptr)
-		*FoundOffer = Parms.FoundOffer;
-}
-
-
-// Function MainTabsScreen.MainTabsScreen_C.Get Valid Offers
-// (Public, HasOutParams, HasDefaults, BlueprintCallable, BlueprintEvent)
-// Parameters:
-// TArray<struct FCardPackOffer>*          Offers                                                 (Parm, OutParm, ZeroConstructor)
-
-void UMainTabsScreen_C::Get_Valid_Offers(TArray<struct FCardPackOffer>* Offers)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("MainTabsScreen_C", "Get Valid Offers");
-
-	Params::MainTabsScreen_C_Get_Valid_Offers Parms{};
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	if (Offers != nullptr)
-		*Offers = std::move(Parms.Offers);
-}
-
-
-// Function MainTabsScreen.MainTabsScreen_C.Is Transform Feature Unlocked
-// (Public, HasOutParams, BlueprintCallable, BlueprintEvent, BlueprintPure)
-// Parameters:
-// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor)
-
-bool UMainTabsScreen_C::Is_Transform_Feature_Unlocked()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("MainTabsScreen_C", "Is Transform Feature Unlocked");
-
-	Params::MainTabsScreen_C_Is_Transform_Feature_Unlocked Parms{};
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	return Parms.ReturnValue;
-}
-
-
-// Function MainTabsScreen.MainTabsScreen_C.HandleCardPackStore
-// (Public, BlueprintCallable, BlueprintEvent)
-// Parameters:
-// class FName                             TabId                                                  (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-
-void UMainTabsScreen_C::HandleCardPackStore(class FName TabId)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("MainTabsScreen_C", "HandleCardPackStore");
-
-	Params::MainTabsScreen_C_HandleCardPackStore Parms{};
-
-	Parms.TabId = TabId;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function MainTabsScreen.MainTabsScreen_C.HandleMtxStore
-// (Public, BlueprintCallable, BlueprintEvent)
-// Parameters:
-// class FName                             Tab_ID                                                 (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-
-void UMainTabsScreen_C::HandleMtxStore(class FName Tab_ID)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("MainTabsScreen_C", "HandleMtxStore");
-
-	Params::MainTabsScreen_C_HandleMtxStore Parms{};
-
-	Parms.Tab_ID = Tab_ID;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function MainTabsScreen.MainTabsScreen_C.Handle Unclaimed Resources Updated
-// (Public, BlueprintCallable, BlueprintEvent)
-
-void UMainTabsScreen_C::Handle_Unclaimed_Resources_Updated()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("MainTabsScreen_C", "Handle Unclaimed Resources Updated");
-
-	UObject::ProcessEvent(Func, nullptr);
-}
-
-
-// Function MainTabsScreen.MainTabsScreen_C.Toggle Unclaimed Research Timer
-// (Public, HasDefaults, BlueprintCallable, BlueprintEvent)
-// Parameters:
-// bool                                    Enable                                                 (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor)
-
-void UMainTabsScreen_C::Toggle_Unclaimed_Research_Timer(bool Enable)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("MainTabsScreen_C", "Toggle Unclaimed Research Timer");
-
-	Params::MainTabsScreen_C_Toggle_Unclaimed_Research_Timer Parms{};
-
-	Parms.Enable = Enable;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function MainTabsScreen.MainTabsScreen_C.Determine Unclaimed Resources at Threshold
-// (Public, HasOutParams, HasDefaults, BlueprintCallable, BlueprintEvent)
-// Parameters:
-// bool*                                   Result                                                 (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor)
-
-void UMainTabsScreen_C::Determine_Unclaimed_Resources_at_Threshold(bool* Result)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("MainTabsScreen_C", "Determine Unclaimed Resources at Threshold");
-
-	Params::MainTabsScreen_C_Determine_Unclaimed_Resources_at_Threshold Parms{};
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	if (Result != nullptr)
-		*Result = Parms.Result;
-}
-
-
-// Function MainTabsScreen.MainTabsScreen_C.Update Store Tab Button Bang
-// (Public, BlueprintCallable, BlueprintEvent)
-// Parameters:
-// class FName                             Tab                                                    (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-
-void UMainTabsScreen_C::Update_Store_Tab_Button_Bang(class FName Tab)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("MainTabsScreen_C", "Update Store Tab Button Bang");
-
-	Params::MainTabsScreen_C_Update_Store_Tab_Button_Bang Parms{};
-
-	Parms.Tab = Tab;
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function MainTabsScreen.MainTabsScreen_C.Are Any Inventory Items Unseen
-// (Public, HasOutParams, BlueprintCallable, BlueprintEvent)
-// Parameters:
-// bool*                                   Unseen                                                 (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor)
-
-void UMainTabsScreen_C::Are_Any_Inventory_Items_Unseen(bool* Unseen)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("MainTabsScreen_C", "Are Any Inventory Items Unseen");
-
-	Params::MainTabsScreen_C_Are_Any_Inventory_Items_Unseen Parms{};
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	if (Unseen != nullptr)
-		*Unseen = Parms.Unseen;
-}
-
-
-// Function MainTabsScreen.MainTabsScreen_C.Are Any Transform Keys Unseen
-// (Public, HasOutParams, BlueprintCallable, BlueprintEvent)
-// Parameters:
-// bool*                                   Unseen                                                 (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor)
-
-void UMainTabsScreen_C::Are_Any_Transform_Keys_Unseen(bool* Unseen)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("MainTabsScreen_C", "Are Any Transform Keys Unseen");
-
-	Params::MainTabsScreen_C_Are_Any_Transform_Keys_Unseen Parms{};
-
-	UObject::ProcessEvent(Func, &Parms);
-
-	if (Unseen != nullptr)
-		*Unseen = Parms.Unseen;
-}
-
-
 // Function MainTabsScreen.MainTabsScreen_C.Get FortPC
 // (Public, HasOutParams, BlueprintCallable, BlueprintEvent, BlueprintPure)
 // Parameters:
@@ -676,6 +377,305 @@ void UMainTabsScreen_C::ExecuteUbergraph_MainTabsScreen(int32 EntryPoint)
 	Parms.EntryPoint = EntryPoint;
 
 	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function MainTabsScreen.MainTabsScreen_C.Are Any Transform Keys Unseen
+// (Public, HasOutParams, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// bool*                                   Unseen                                                 (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor)
+
+void UMainTabsScreen_C::Are_Any_Transform_Keys_Unseen(bool* Unseen)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("MainTabsScreen_C", "Are Any Transform Keys Unseen");
+
+	Params::MainTabsScreen_C_Are_Any_Transform_Keys_Unseen Parms{};
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	if (Unseen != nullptr)
+		*Unseen = Parms.Unseen;
+}
+
+
+// Function MainTabsScreen.MainTabsScreen_C.Are Any Inventory Items Unseen
+// (Public, HasOutParams, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// bool*                                   Unseen                                                 (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor)
+
+void UMainTabsScreen_C::Are_Any_Inventory_Items_Unseen(bool* Unseen)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("MainTabsScreen_C", "Are Any Inventory Items Unseen");
+
+	Params::MainTabsScreen_C_Are_Any_Inventory_Items_Unseen Parms{};
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	if (Unseen != nullptr)
+		*Unseen = Parms.Unseen;
+}
+
+
+// Function MainTabsScreen.MainTabsScreen_C.Update Store Tab Button Bang
+// (Public, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// class FName                             Tab                                                    (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void UMainTabsScreen_C::Update_Store_Tab_Button_Bang(class FName Tab)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("MainTabsScreen_C", "Update Store Tab Button Bang");
+
+	Params::MainTabsScreen_C_Update_Store_Tab_Button_Bang Parms{};
+
+	Parms.Tab = Tab;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function MainTabsScreen.MainTabsScreen_C.Determine Unclaimed Resources at Threshold
+// (Public, HasOutParams, HasDefaults, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// bool*                                   Result                                                 (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor)
+
+void UMainTabsScreen_C::Determine_Unclaimed_Resources_at_Threshold(bool* Result)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("MainTabsScreen_C", "Determine Unclaimed Resources at Threshold");
+
+	Params::MainTabsScreen_C_Determine_Unclaimed_Resources_at_Threshold Parms{};
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	if (Result != nullptr)
+		*Result = Parms.Result;
+}
+
+
+// Function MainTabsScreen.MainTabsScreen_C.Toggle Unclaimed Research Timer
+// (Public, HasDefaults, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// bool                                    Enable                                                 (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor)
+
+void UMainTabsScreen_C::Toggle_Unclaimed_Research_Timer(bool Enable)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("MainTabsScreen_C", "Toggle Unclaimed Research Timer");
+
+	Params::MainTabsScreen_C_Toggle_Unclaimed_Research_Timer Parms{};
+
+	Parms.Enable = Enable;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function MainTabsScreen.MainTabsScreen_C.Handle Unclaimed Resources Updated
+// (Public, BlueprintCallable, BlueprintEvent)
+
+void UMainTabsScreen_C::Handle_Unclaimed_Resources_Updated()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("MainTabsScreen_C", "Handle Unclaimed Resources Updated");
+
+	UObject::ProcessEvent(Func, nullptr);
+}
+
+
+// Function MainTabsScreen.MainTabsScreen_C.HandleMtxStore
+// (Public, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// class FName                             Tab_ID                                                 (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void UMainTabsScreen_C::HandleMtxStore(class FName Tab_ID)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("MainTabsScreen_C", "HandleMtxStore");
+
+	Params::MainTabsScreen_C_HandleMtxStore Parms{};
+
+	Parms.Tab_ID = Tab_ID;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function MainTabsScreen.MainTabsScreen_C.HandleCardPackStore
+// (Public, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// class FName                             TabId                                                  (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void UMainTabsScreen_C::HandleCardPackStore(class FName TabId)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("MainTabsScreen_C", "HandleCardPackStore");
+
+	Params::MainTabsScreen_C_HandleCardPackStore Parms{};
+
+	Parms.TabId = TabId;
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function MainTabsScreen.MainTabsScreen_C.Is Transform Feature Unlocked
+// (Public, HasOutParams, BlueprintCallable, BlueprintEvent, BlueprintPure)
+// Parameters:
+// bool                                    ReturnValue                                            (Parm, OutParm, ZeroConstructor, ReturnParm, IsPlainOldData, NoDestructor)
+
+bool UMainTabsScreen_C::Is_Transform_Feature_Unlocked()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("MainTabsScreen_C", "Is Transform Feature Unlocked");
+
+	Params::MainTabsScreen_C_Is_Transform_Feature_Unlocked Parms{};
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	return Parms.ReturnValue;
+}
+
+
+// Function MainTabsScreen.MainTabsScreen_C.Get Valid Offers
+// (Public, HasOutParams, HasDefaults, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// TArray<struct FCardPackOffer>*          Offers                                                 (Parm, OutParm, ZeroConstructor)
+
+void UMainTabsScreen_C::Get_Valid_Offers(TArray<struct FCardPackOffer>* Offers)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("MainTabsScreen_C", "Get Valid Offers");
+
+	Params::MainTabsScreen_C_Get_Valid_Offers Parms{};
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	if (Offers != nullptr)
+		*Offers = std::move(Parms.Offers);
+}
+
+
+// Function MainTabsScreen.MainTabsScreen_C.CheckHighestPriorityOffer
+// (Public, HasOutParams, HasDefaults, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// TArray<struct FCardPackOffer>&          inOfferArray                                           (BlueprintVisible, BlueprintReadOnly, Parm, OutParm, ZeroConstructor, ReferenceParm)
+// struct FCardPackOffer*                  outPriorityOffer                                       (Parm, OutParm)
+// bool*                                   FoundOffer                                             (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor)
+
+void UMainTabsScreen_C::CheckHighestPriorityOffer(TArray<struct FCardPackOffer>& inOfferArray, struct FCardPackOffer* outPriorityOffer, bool* FoundOffer)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("MainTabsScreen_C", "CheckHighestPriorityOffer");
+
+	Params::MainTabsScreen_C_CheckHighestPriorityOffer Parms{};
+
+	Parms.inOfferArray = std::move(inOfferArray);
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	inOfferArray = std::move(Parms.inOfferArray);
+
+	if (outPriorityOffer != nullptr)
+		*outPriorityOffer = std::move(Parms.outPriorityOffer);
+
+	if (FoundOffer != nullptr)
+		*FoundOffer = Parms.FoundOffer;
+}
+
+
+// Function MainTabsScreen.MainTabsScreen_C.GetCustomStoreOfferCost
+// (Public, HasOutParams, BlueprintCallable, BlueprintEvent, BlueprintPure)
+// Parameters:
+// const struct FCardPackOffer&            InCardPackOffer                                        (BlueprintVisible, BlueprintReadOnly, Parm)
+// EStoreOfferCosts*                       OutCustomStoreOfferCost                                (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void UMainTabsScreen_C::GetCustomStoreOfferCost(const struct FCardPackOffer& InCardPackOffer, EStoreOfferCosts* OutCustomStoreOfferCost)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("MainTabsScreen_C", "GetCustomStoreOfferCost");
+
+	Params::MainTabsScreen_C_GetCustomStoreOfferCost Parms{};
+
+	Parms.InCardPackOffer = std::move(InCardPackOffer);
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	if (OutCustomStoreOfferCost != nullptr)
+		*OutCustomStoreOfferCost = Parms.OutCustomStoreOfferCost;
+}
+
+
+// Function MainTabsScreen.MainTabsScreen_C.CheckDisplayCriteria
+// (Public, HasOutParams, HasDefaults, BlueprintCallable, BlueprintEvent, BlueprintPure)
+// Parameters:
+// EStoreOfferCosts                        InCustomStoreOfferCost                                 (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+// const struct FCardPackOffer&            InCardPackOffer                                        (BlueprintVisible, BlueprintReadOnly, Parm)
+// bool*                                   bPassedDisplayCriteria                                 (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor)
+
+void UMainTabsScreen_C::CheckDisplayCriteria(EStoreOfferCosts InCustomStoreOfferCost, const struct FCardPackOffer& InCardPackOffer, bool* bPassedDisplayCriteria)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("MainTabsScreen_C", "CheckDisplayCriteria");
+
+	Params::MainTabsScreen_C_CheckDisplayCriteria Parms{};
+
+	Parms.InCustomStoreOfferCost = InCustomStoreOfferCost;
+	Parms.InCardPackOffer = std::move(InCardPackOffer);
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	if (bPassedDisplayCriteria != nullptr)
+		*bPassedDisplayCriteria = Parms.bPassedDisplayCriteria;
+}
+
+
+// Function MainTabsScreen.MainTabsScreen_C.Determine If Any non-MTX offers are purchasable
+// (Public, HasOutParams, HasDefaults, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// bool*                                   ShowBang                                               (Parm, OutParm, ZeroConstructor, IsPlainOldData, NoDestructor)
+
+void UMainTabsScreen_C::Determine_If_Any_non_MTX_offers_are_purchasable(bool* ShowBang)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("MainTabsScreen_C", "Determine If Any non-MTX offers are purchasable");
+
+	Params::MainTabsScreen_C_Determine_If_Any_non_MTX_offers_are_purchasable Parms{};
+
+	UObject::ProcessEvent(Func, &Parms);
+
+	if (ShowBang != nullptr)
+		*ShowBang = Parms.ShowBang;
 }
 
 }

@@ -10,12 +10,12 @@
 
 #include "Basic.hpp"
 
-#include "ECreativeColorSetType_structs.hpp"
+#include "EAwardScoreType_structs.hpp"
 #include "GameplayTags_structs.hpp"
+#include "ECreativeColorSetType_structs.hpp"
+#include "Engine_structs.hpp"
 #include "ECreativeTeamColor_structs.hpp"
 #include "FortniteGame_structs.hpp"
-#include "Engine_structs.hpp"
-#include "EAwardScoreType_structs.hpp"
 
 
 namespace SDK::Params

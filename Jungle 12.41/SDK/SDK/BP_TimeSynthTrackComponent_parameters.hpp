@@ -10,10 +10,10 @@
 
 #include "Basic.hpp"
 
-#include "TimeSynth_TransitionData_structs.hpp"
 #include "TimeSynth_structs.hpp"
 #include "TimeSynth_TrackPlayStates_structs.hpp"
 #include "TimeSynth_TrackNames_MANG_structs.hpp"
+#include "TimeSynth_TransitionData_structs.hpp"
 #include "TimeSynth_TrackStemData_structs.hpp"
 
 

@@ -13,9 +13,9 @@
 #include "UMG_structs.hpp"
 #include "CoreUObject_structs.hpp"
 #include "Engine_structs.hpp"
+#include "SlateCore_structs.hpp"
 #include "S12_CineTransitionData_structs.hpp"
 #include "FortniteGame_structs.hpp"
-#include "SlateCore_structs.hpp"
 #include "FortniteUI_structs.hpp"
 
 

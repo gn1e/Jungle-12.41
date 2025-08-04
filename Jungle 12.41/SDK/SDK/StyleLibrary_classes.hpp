@@ -10,10 +10,10 @@
 
 #include "Basic.hpp"
 
+#include "EFortUITheme_structs.hpp"
 #include "Engine_structs.hpp"
 #include "Engine_classes.hpp"
 #include "FortniteGame_structs.hpp"
-#include "EFortUITheme_structs.hpp"
 #include "FortniteUI_structs.hpp"
 #include "EFortUIThemeColor_structs.hpp"
 

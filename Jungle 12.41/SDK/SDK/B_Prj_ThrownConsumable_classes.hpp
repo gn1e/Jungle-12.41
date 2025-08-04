@@ -12,8 +12,8 @@
 
 #include "CoreUObject_structs.hpp"
 #include "Engine_structs.hpp"
-#include "FortniteGame_structs.hpp"
 #include "B_Prj_ThrownConsumable_Parent_classes.hpp"
+#include "FortniteGame_structs.hpp"
 
 
 namespace SDK

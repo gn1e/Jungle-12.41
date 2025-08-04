@@ -10,12 +10,12 @@
 
 #include "Basic.hpp"
 
-#include "EnumEventWorldItemDrop_structs.hpp"
 #include "GameplayAbilities_structs.hpp"
 #include "GameplayTags_structs.hpp"
 #include "Engine_structs.hpp"
 #include "CoreUObject_structs.hpp"
 #include "Struct_SurvivorScriptedAbilities_structs.hpp"
+#include "EnumEventWorldItemDrop_structs.hpp"
 #include "SurvivorBadgeTypes_structs.hpp"
 #include "SlateCore_structs.hpp"
 

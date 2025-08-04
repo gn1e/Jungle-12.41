@@ -607,20 +607,6 @@ void AAthena_Player_CoolCarpet_C::MovementUpdated(float DeltaSeconds, const stru
 }
 
 
-// Function Athena_Player_CoolCarpet.Athena_Player_CoolCarpet_C.JustAttached
-// (Net, NetReliable, NetMulticast, BlueprintCallable, BlueprintEvent)
-
-void AAthena_Player_CoolCarpet_C::JustAttached()
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("Athena_Player_CoolCarpet_C", "JustAttached");
-
-	UObject::ProcessEvent(Func, nullptr);
-}
-
-
 // Function Athena_Player_CoolCarpet.Athena_Player_CoolCarpet_C.Wobble
 // (Net, NetReliable, NetMulticast, BlueprintCallable, BlueprintEvent)
 // Parameters:
@@ -640,6 +626,20 @@ void AAthena_Player_CoolCarpet_C::Wobble(float Strength, bool MoveUpAndDown)
 	Parms.MoveUpAndDown = MoveUpAndDown;
 
 	UObject::ProcessEvent(Func, &Parms);
+}
+
+
+// Function Athena_Player_CoolCarpet.Athena_Player_CoolCarpet_C.JustAttached
+// (Net, NetReliable, NetMulticast, BlueprintCallable, BlueprintEvent)
+
+void AAthena_Player_CoolCarpet_C::JustAttached()
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("Athena_Player_CoolCarpet_C", "JustAttached");
+
+	UObject::ProcessEvent(Func, nullptr);
 }
 
 

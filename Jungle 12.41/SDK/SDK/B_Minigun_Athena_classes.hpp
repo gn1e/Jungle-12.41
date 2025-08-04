@@ -48,21 +48,21 @@ public:
 
 public:
 	void ExecuteUbergraph_B_Minigun_Athena(int32 EntryPoint);
+	void K2_OnUnEquip();
 	void BarrelOverheatFXandSound();
 	void OnStartOverheated();
+	void OnWeaponAttached();
 	void Start_Spin_Down_Audio();
 	void Start_Spin_Up_Audio();
 	void OnAmmoCountChanged();
+	void OnInitCosmeticAlterations(const struct FFortCosmeticModification& CosmeticMod);
 	void OnChargeDown();
 	void OnChargeUp();
+	void OnPlayWeaponFireFX(bool bPersistentFire, bool bSecondaryFire);
 	void SpinAudioVolumeTimeline__UpdateFunc();
 	void SpinAudioVolumeTimeline__FinishedFunc();
-	float CurrentScalarValue();
-	void K2_OnUnEquip();
-	void OnWeaponAttached();
-	void OnInitCosmeticAlterations(const struct FFortCosmeticModification& CosmeticMod);
-	void OnPlayWeaponFireFX(bool bPersistentFire, bool bSecondaryFire);
 	void UserConstructionScript();
+	float CurrentScalarValue();
 
 public:
 	static class UClass* StaticClass()

@@ -27930,7 +27930,7 @@ public:
 
 // Class FortniteGame.CustomCharacterPartAnimInstance_Rebirth_Soldier_M
 // 0x0030 (0x0450 - 0x0420)
-class UCustomCharacterPartAnimInstance_Rebirth_Soldier_M : public UCustomCharacterPartAnimInstance
+class UCustomCharacterPartAnimInstance_Rebirth_Soldier_M final : public UCustomCharacterPartAnimInstance
 {
 public:
 	float                                         ArmRightRotAlpha;                                  // 0x0418(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash, NativeAccessSpecifierPublic)

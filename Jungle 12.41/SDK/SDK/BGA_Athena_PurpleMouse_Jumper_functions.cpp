@@ -111,6 +111,26 @@ void ABGA_Athena_PurpleMouse_Jumper_C::Pushback(const struct FVector& V)
 }
 
 
+// Function BGA_Athena_PurpleMouse_Jumper.BGA_Athena_PurpleMouse_Jumper_C.StopSim
+// (BlueprintCallable, BlueprintEvent)
+// Parameters:
+// const struct FHitResult&                Hit                                                    (BlueprintVisible, BlueprintReadOnly, Parm, IsPlainOldData, NoDestructor, ContainsInstancedReference)
+
+void ABGA_Athena_PurpleMouse_Jumper_C::StopSim(const struct FHitResult& Hit)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BGA_Athena_PurpleMouse_Jumper_C", "StopSim");
+
+	Params::BGA_Athena_PurpleMouse_Jumper_C_StopSim Parms{};
+
+	Parms.Hit = std::move(Hit);
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
 // Function BGA_Athena_PurpleMouse_Jumper.BGA_Athena_PurpleMouse_Jumper_C.BndEvt__FortWaterInteraction_K2Node_ComponentBoundEvent_4_WaterInteractionOnEnterWater__DelegateSignature
 // (BlueprintEvent)
 // Parameters:
@@ -631,6 +651,26 @@ void ABGA_Athena_PurpleMouse_Jumper_C::FilterByLOS(TArray<class AActor*>& _Array
 }
 
 
+// Function BGA_Athena_PurpleMouse_Jumper.BGA_Athena_PurpleMouse_Jumper_C.Init
+// (Public, BlueprintCallable, BlueprintEvent)
+// Parameters:
+// const struct FVector&                   GravHitNormal_0                                        (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+
+void ABGA_Athena_PurpleMouse_Jumper_C::Init(const struct FVector& GravHitNormal_0)
+{
+	static class UFunction* Func = nullptr;
+
+	if (Func == nullptr)
+		Func = Class->GetFunction("BGA_Athena_PurpleMouse_Jumper_C", "Init");
+
+	Params::BGA_Athena_PurpleMouse_Jumper_C_Init Parms{};
+
+	Parms.GravHitNormal_0 = std::move(GravHitNormal_0);
+
+	UObject::ProcessEvent(Func, &Parms);
+}
+
+
 // Function BGA_Athena_PurpleMouse_Jumper.BGA_Athena_PurpleMouse_Jumper_C.Is in Infiltration Mode
 // (Public, HasOutParams, HasDefaults, BlueprintCallable, BlueprintEvent, BlueprintPure)
 // Parameters:
@@ -674,46 +714,6 @@ void ABGA_Athena_PurpleMouse_Jumper_C::GetAllPawns(TArray<class AActor*>& _Array
 
 	if (_Result != nullptr)
 		*_Result = std::move(Parms._Result);
-}
-
-
-// Function BGA_Athena_PurpleMouse_Jumper.BGA_Athena_PurpleMouse_Jumper_C.StopSim
-// (BlueprintCallable, BlueprintEvent)
-// Parameters:
-// const struct FHitResult&                Hit                                                    (BlueprintVisible, BlueprintReadOnly, Parm, IsPlainOldData, NoDestructor, ContainsInstancedReference)
-
-void ABGA_Athena_PurpleMouse_Jumper_C::StopSim(const struct FHitResult& Hit)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BGA_Athena_PurpleMouse_Jumper_C", "StopSim");
-
-	Params::BGA_Athena_PurpleMouse_Jumper_C_StopSim Parms{};
-
-	Parms.Hit = std::move(Hit);
-
-	UObject::ProcessEvent(Func, &Parms);
-}
-
-
-// Function BGA_Athena_PurpleMouse_Jumper.BGA_Athena_PurpleMouse_Jumper_C.Init
-// (Public, BlueprintCallable, BlueprintEvent)
-// Parameters:
-// const struct FVector&                   GravHitNormal_0                                        (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
-
-void ABGA_Athena_PurpleMouse_Jumper_C::Init(const struct FVector& GravHitNormal_0)
-{
-	static class UFunction* Func = nullptr;
-
-	if (Func == nullptr)
-		Func = Class->GetFunction("BGA_Athena_PurpleMouse_Jumper_C", "Init");
-
-	Params::BGA_Athena_PurpleMouse_Jumper_C_Init Parms{};
-
-	Parms.GravHitNormal_0 = std::move(GravHitNormal_0);
-
-	UObject::ProcessEvent(Func, &Parms);
 }
 
 

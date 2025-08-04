@@ -50,10 +50,10 @@ public:
 	void ReceiveActorOnClicked(const struct FKey& ButtonPressed);
 	void ReceiveActorEndCursorOver();
 	void ReceiveActorBeginCursorOver();
+	void ReceiveBeginPlay();
 	void Timeline_0__UpdateFunc();
 	void Timeline_0__FinishedFunc();
 	void UserConstructionScript();
-	void ReceiveBeginPlay();
 
 public:
 	static class UClass* StaticClass()

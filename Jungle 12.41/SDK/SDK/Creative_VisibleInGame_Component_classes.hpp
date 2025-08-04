@@ -10,8 +10,8 @@
 
 #include "Basic.hpp"
 
-#include "Enum_ForcedValueDuringGame_structs.hpp"
 #include "Engine_structs.hpp"
+#include "Enum_ForcedValueDuringGame_structs.hpp"
 #include "EVisibleInGameState_structs.hpp"
 #include "Creative_DeviceComponent_Parent_classes.hpp"
 #include "FortniteGame_structs.hpp"

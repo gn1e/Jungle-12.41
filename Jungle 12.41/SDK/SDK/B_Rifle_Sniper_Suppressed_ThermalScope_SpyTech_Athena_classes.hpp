@@ -34,9 +34,9 @@ public:
 	void ForceScopeBackImmediatly();
 	void ReverseScopePP();
 	void PlayScopePP();
+	void OnSetTargeting(bool bNewIsTargeting);
 	void ScalePlayerThermal__UpdateFunc();
 	void ScalePlayerThermal__FinishedFunc();
-	void OnSetTargeting(bool bNewIsTargeting);
 
 public:
 	static class UClass* StaticClass()

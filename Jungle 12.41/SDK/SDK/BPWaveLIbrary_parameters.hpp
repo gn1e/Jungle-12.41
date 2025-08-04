@@ -10,8 +10,8 @@
 
 #include "Basic.hpp"
 
-#include "Water_structs.hpp"
 #include "WaveSpectrumSettings_structs.hpp"
+#include "Water_structs.hpp"
 #include "CoreUObject_structs.hpp"
 #include "BeachSettings_structs.hpp"
 #include "WaveParams_structs.hpp"
@@ -383,7 +383,7 @@ public:
 	struct FWaveSpectrumSettings                  Spectrum;                                          // 0x0000(0x0048)(BlueprintVisible, BlueprintReadOnly, Parm, OutParm, ReferenceParm, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	class UObject*                                __WorldContext;                                    // 0x0048(0x0008)(BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	TArray<struct FWaterWaveParams>               Waves;                                             // 0x0050(0x0010)(Parm, OutParm, ZeroConstructor)
-	float                                         LastAlpha;                                         // 0x0060(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
+	float                                         lastalpha;                                         // 0x0060(0x0004)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 	struct FRandomStream                          LocalSeed;                                         // 0x0064(0x0008)(Edit, BlueprintVisible, ZeroConstructor, NoDestructor)
 	uint8                                         Pad_6C[0x4];                                       // 0x006C(0x0004)(Fixing Size After Last Property [ Dumper-8 ])
 	TArray<struct FWaterWaveParams>               OutWaves;                                          // 0x0070(0x0010)(Edit, BlueprintVisible, ZeroConstructor)

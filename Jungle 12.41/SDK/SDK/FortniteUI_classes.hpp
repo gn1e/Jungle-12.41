@@ -9570,7 +9570,7 @@ public:
 
 // Class FortniteUI.AthenaItemShopSection_BattlePass
 // 0x0000 (0x03B8 - 0x03B8)
-class UAthenaItemShopSection_BattlePass : public UAthenaItemShopSection_Storefront
+class UAthenaItemShopSection_BattlePass final : public UAthenaItemShopSection_Storefront
 {
 public:
 	static class UClass* StaticClass()
@@ -9642,7 +9642,7 @@ public:
 
 // Class FortniteUI.AthenaItemShopSection_Standalone
 // 0x0028 (0x03E0 - 0x03B8)
-class UAthenaItemShopSection_Standalone : public UAthenaItemShopSection_Storefront
+class UAthenaItemShopSection_Standalone final : public UAthenaItemShopSection_Storefront
 {
 public:
 	TSubclassOf<class UFortStandaloneModalPopup>  StandaloneModalPopupClass;                         // 0x03B8(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPrivate)
@@ -28822,7 +28822,7 @@ public:
 
 // Class FortniteUI.FortStandaloneModalPopup
 // 0x0088 (0x04D0 - 0x0448)
-class UFortStandaloneModalPopup : public UFortActivatablePanel
+class UFortStandaloneModalPopup final : public UFortActivatablePanel
 {
 public:
 	struct FDataTableRowHandle                    buttonInputAction;                                 // 0x0448(0x0010)(Edit, NoDestructor, NativeAccessSpecifierPrivate)

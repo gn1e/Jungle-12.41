@@ -141,7 +141,7 @@ public:
 
 // Class MantisRuntime.FortGameplayAbility_Mantis
 // 0x0020 (0x0A50 - 0x0A30)
-class UFortGameplayAbility_Mantis final : public UFortGameplayAbility
+class UFortGameplayAbility_Mantis : public UFortGameplayAbility
 {
 public:
 	class UFortMantisPawnComponent*               MantisPawnComponent;                               // 0x0A30(0x0008)(ExportObject, ZeroConstructor, InstancedReference, IsPlainOldData, NoDestructor, Protected, HasGetValueTypeHash, NativeAccessSpecifierProtected)
@@ -167,7 +167,7 @@ public:
 
 // Class MantisRuntime.FortItemLayerAnimInstance_UncleBrolly
 // 0x0070 (0x0330 - 0x02C0)
-class UFortItemLayerAnimInstance_UncleBrolly final : public UFortItemLayerAnimInstance
+class UFortItemLayerAnimInstance_UncleBrolly : public UFortItemLayerAnimInstance
 {
 public:
 	struct FCachedAnimStateArray                  UmbrellaGliderOpenStateDataArray;                  // 0x02C0(0x0018)(Edit, NativeAccessSpecifierPublic)
@@ -237,7 +237,7 @@ public:
 
 // Class MantisRuntime.UncleBrollyWeaponAnimInstance
 // 0x0030 (0x02A0 - 0x0270)
-class UUncleBrollyWeaponAnimInstance final : public UAnimInstance
+class UUncleBrollyWeaponAnimInstance : public UAnimInstance
 {
 public:
 	TSubclassOf<class UAnimInstance>              UncleBrollyItemLayer;                              // 0x0268(0x0008)(Edit, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, UObjectWrapper, HasGetValueTypeHash, NativeAccessSpecifierPublic)

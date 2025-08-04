@@ -40,12 +40,12 @@ public:
 	float                                         FOVPostion2;                                       // 0x02C4(0x0004)(Edit, BlueprintVisible, ZeroConstructor, DisableEditOnInstance, IsPlainOldData, NoDestructor, HasGetValueTypeHash)
 
 public:
+	void ExecuteUbergraph_CameraAnimationTransition(int32 EntryPoint);
 	void UserConstructionScript();
 	void Timeline_0__FinishedFunc();
 	void Timeline_0__UpdateFunc();
 	void MoveCameraUp();
 	void MoveCameraDown();
-	void ExecuteUbergraph_CameraAnimationTransition(int32 EntryPoint);
 
 public:
 	static class UClass* StaticClass()

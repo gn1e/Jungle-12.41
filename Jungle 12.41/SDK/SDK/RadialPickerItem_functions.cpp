@@ -82,9 +82,9 @@ void URadialPickerItem_C::SetImageAndLabelContent(const class FText& Text, TSoft
 // Function RadialPickerItem.RadialPickerItem_C.SetSelected
 // (Public, BlueprintCallable, BlueprintEvent)
 // Parameters:
-// bool                                    IsSelected                                             (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor)
+// bool                                    Isselected                                             (BlueprintVisible, BlueprintReadOnly, Parm, ZeroConstructor, IsPlainOldData, NoDestructor)
 
-void URadialPickerItem_C::SetSelected(bool IsSelected)
+void URadialPickerItem_C::SetSelected(bool Isselected)
 {
 	static class UFunction* Func = nullptr;
 
@@ -93,7 +93,7 @@ void URadialPickerItem_C::SetSelected(bool IsSelected)
 
 	Params::RadialPickerItem_C_SetSelected Parms{};
 
-	Parms.IsSelected = IsSelected;
+	Parms.Isselected = Isselected;
 
 	UObject::ProcessEvent(Func, &Parms);
 }

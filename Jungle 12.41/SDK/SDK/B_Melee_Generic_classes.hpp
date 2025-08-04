@@ -22,7 +22,7 @@ namespace SDK
 
 // BlueprintGeneratedClass B_Melee_Generic.B_Melee_Generic_C
 // 0x0140 (0x0CB8 - 0x0B78)
-class AB_Melee_Generic_C final : public AFortWeapon
+class AB_Melee_Generic_C : public AFortWeapon
 {
 public:
 	struct FPointerToUberGraphFrame               UberGraphFrame;                                    // 0x0B78(0x0008)(ZeroConstructor, Transient, DuplicateTransient)

@@ -12,8 +12,8 @@
 
 #include "UMG_structs.hpp"
 #include "Engine_structs.hpp"
-#include "FortniteUI_classes.hpp"
 #include "HeroLoadoutActiveAbilitiesDetailLayoutStyle_structs.hpp"
+#include "FortniteUI_classes.hpp"
 
 
 namespace SDK
@@ -35,7 +35,7 @@ public:
 	class UVerticalBox*                           VerticalLayoutBox;                                 // 0x02F8(0x0008)(BlueprintVisible, ExportObject, ZeroConstructor, InstancedReference, IsPlainOldData, RepSkip, NoDestructor, PersistentInstance, HasGetValueTypeHash)
 	EHeroLoadoutActiveAbilitiesDetailLayoutStyle  LayoutStyle;                                       // 0x0300(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, ExposeOnSpawn, HasGetValueTypeHash)
 	bool                                          ShouldShowAbilityDescriptions;                     // 0x0301(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor)
-	bool                                          IsHeroLoadOut_Tooltip;                             // 0x0302(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, ExposeOnSpawn)
+	bool                                          IsHeroLoadout_Tooltip;                             // 0x0302(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, ExposeOnSpawn)
 	bool                                          ShowDescription;                                   // 0x0303(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, ExposeOnSpawn)
 	bool                                          UseVerboseDescription;                             // 0x0304(0x0001)(Edit, BlueprintVisible, ZeroConstructor, IsPlainOldData, NoDestructor, ExposeOnSpawn)
 

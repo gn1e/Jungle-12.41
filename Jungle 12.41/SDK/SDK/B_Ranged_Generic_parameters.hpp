@@ -12,9 +12,9 @@
 
 #include "Engine_structs.hpp"
 #include "CoreUObject_structs.hpp"
+#include "SlateCore_structs.hpp"
 #include "En_ShellTypes_01_structs.hpp"
 #include "FortniteGame_structs.hpp"
-#include "SlateCore_structs.hpp"
 
 
 namespace SDK::Params
