@@ -13,11 +13,13 @@
 #include "CoreUObject_structs.hpp"
 #include "InputCore_structs.hpp"
 #include "Slate_structs.hpp"
+
 #include "PhysicsCore_structs.hpp"
 
 
 namespace SDK
 {
+
 
 // Enum Engine.ETextGender
 // NumValues: 0x0004

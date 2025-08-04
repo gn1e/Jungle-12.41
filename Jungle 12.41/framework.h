@@ -13,7 +13,7 @@
 using namespace std;
 using namespace SDK;
 
-static void (*ServerReplicateActors)(void*) = decltype(ServerReplicateActors)(__int64(Imagebase(0x1023F60)));
+
 
 #define LogHooks       LogGameplay
 
@@ -29,6 +29,8 @@ std::uintptr_t Imagebase(std::uintptr_t rva) {
 	auto base = reinterpret_cast<std::uintptr_t>(hModule);
 	return base + rva;
 }
+
+static void (*ServerReplicateActors)(void*) = decltype(ServerReplicateActors)(__int64(Imagebase(0x1023F60)));
 
 //
 
