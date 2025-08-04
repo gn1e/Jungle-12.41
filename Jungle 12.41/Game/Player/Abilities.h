@@ -1,5 +1,6 @@
 #pragma once
 #include "../../framework.h"
+#include "../../Other/hooks.h"
 #include "../../Other/logger.h"
 
 using FGameplayAbilitySpecCtor = __int64(*)(void*, void*, char, int, void*);
@@ -69,6 +70,6 @@ namespace Abilities {
 
     void HookAll() {
         void** VFT = (void**)GetVFT(UFortAbilitySystemComponentAthena::StaticClass()->DefaultObject);
-        VirtualHook(VFT, 0xF4, InternalServerTryActivateAbility);
+        VirtualHook(VFT, Offsetts::InternalServerTryActivateAbilityVft, InternalServerTryActivateAbility);
     }
 }
