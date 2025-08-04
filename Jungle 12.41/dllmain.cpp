@@ -24,25 +24,17 @@ DWORD WINAPI MainThread(LPVOID)
     }
     UE_LOG(LogInit, Log, "MinHook initialized successfully.");
 
+    Sleep(5000);
+
     GameMode::HookAll();
     Controller::HookAll();
     Misc::HookAll();
 
+    *(bool*)imagebase(0x804b659) = false; // GIsClient
+
     UE_LOG(LogHooks, Log, "All hooks installed.");
 
-    while (!UWorld::GetWorld()) {
-        UE_LOG(LogLevelLoad, Error, "UWorld Doesnt Exist!");
-        Sleep(100); // wait
-    }
-
-    auto kismetDefault = UKismetSystemLibrary::StaticClass()->DefaultObject;
-    if (!kismetDefault) {
-        UE_LOG(LogLevelLoad, Error, "UKismetSystemLibrary DefaultObject is null!!");
-        return 1;
-    }
-
-
-    UKismetSystemLibrary::ExecuteConsoleCommand(UWorld::GetWorld(), L"open Apollo_Terrain", nullptr);
+    ((UGameplayStatics*)UGameplayStatics::StaticClass()->DefaultObject)->OpenLevel(UWorld::GetWorld(), ((UKismetStringLibrary*)UKismetStringLibrary::StaticClass()->DefaultObject)->Conv_StringToName(TEXT("Apollo_Terrain")), true, FString());
     UE_LOG(LogLevelLoad, Log, "Level is loading...");
 
     return 1;

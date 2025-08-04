@@ -18,6 +18,7 @@ bool ReadyToStartMatch(AFortGameModeAthena* GameMode)
 	static bool bIsListening = false;
 
 	if (!bLoadedPlaylist) {
+		UE_LOG(LogGameMode, Log, "bLoadedPlaylist");
 		bLoadedPlaylist = true;
 		UFortPlaylistAthena* Playlist = nullptr;
 
@@ -58,33 +59,29 @@ bool ReadyToStartMatch(AFortGameModeAthena* GameMode)
 		return false;
 
 	if (!bIsListening) {
+		UE_LOG(LogGameMode, Log, "bIsListening");
 		bIsListening = true;
 		FName GameNetDriver = UKismetStringLibrary::Conv_StringToName(TEXT("GameNetDriver"));
 		UNetDriver* NetDriver = CreateNetDriver(UEngine::GetEngine(), UWorld::GetWorld(), GameNetDriver);
+		NetDriver->World = UWorld::GetWorld();
+		NetDriver->NetDriverName = GameNetDriver;
+
+		FString Error;
+		FURL InURL = FURL();
+		InURL.Port = 7777;
+
+		InitListen(NetDriver, UWorld::GetWorld(), InURL, false, Error);
+		SetWorld(NetDriver, UWorld::GetWorld());
 
 		UWorld::GetWorld()->NetDriver = NetDriver;
+		UWorld::GetWorld()->LevelCollections[0].NetDriver = NetDriver;
+		UWorld::GetWorld()->LevelCollections[1].NetDriver = NetDriver;
 
-		if (UWorld::GetWorld()->NetDriver) {
-			UWorld::GetWorld()->NetDriver->NetDriverName = GameNetDriver;
-			UWorld::GetWorld()->NetDriver->World = UWorld::GetWorld();
-
-			FURL URL{};
-			URL.Port = SettingsInfo.Port;
-			InitListen(UWorld::GetWorld()->NetDriver, UWorld::GetWorld(), URL, false, {});
-
-			SetWorld(UWorld::GetWorld()->NetDriver, UWorld::GetWorld());
-
-			for (int i = 0; i < UWorld::GetWorld()->LevelCollections.Num(); i++)
-			{
-				UWorld::GetWorld()->LevelCollections[i].NetDriver = NetDriver;
-			}
-
-			SetConsoleTitleA("Jungle 12.41 || Listening!");
-			UE_LOG(LogGameMode, Log, "Listening on port 7777!");
-
-			GameMode->bWorldIsReady = true;
-		}
+		SetConsoleTitleA("Jungle 12.41 || Listening!");
 		GameMode->bWorldIsReady = true;
+
+		GameState->OnRep_CurrentPlaylistId();
+		GameState->OnRep_CurrentPlaylistInfo();
 	}
 
 	bool Ret = false;

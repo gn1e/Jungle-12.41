@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include "../../SDK/SDK.hpp"
+#include "../../framework.h"
 
 inline void (*RPC_ServerPickupItemOG)(
     SDK::AFortPlayerPawn* Pawn,

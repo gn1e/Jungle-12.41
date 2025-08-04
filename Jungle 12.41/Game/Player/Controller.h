@@ -33,22 +33,8 @@ namespace Controller {
 
     void HookAll()
     {
-        UClass* Class = AFortPlayerControllerAthena::StaticClass();
-        if (!Class || !Class->DefaultObject)
-        {
-            UE_LOG(LogInit, Error, "[!] AFortPlayerControllerAthena::StaticClass()->DefaultObject is null!!");
-            return;
-        }
-
-        void** VFT = (void**)GetVFT(Class->DefaultObject);
-
-        if (!VFT)
-        {
-            UE_LOG(LogInit, Error, "[!] Failed to get VFT");
-            return;
-        }
-
-        VirtualHook(VFT, Offsetts::ReadyToStartMatchVft, ServerReadyToStartMatch, reinterpret_cast<void**>(&ServerReadyToStartMatchOG));
+		void** VFT = (void**)GetVFT(AAthena_PlayerController_C::StaticClass()->DefaultObject);
+        //VirtualHook(VFT, Offsetts::ReadyToStartMatchVft, ServerReadyToStartMatch, reinterpret_cast<void**>(&ServerReadyToStartMatchOG));
         VirtualHook(VFT, Offsetts::ServerAcknowledgePossessionVft, ServerAcknowledgePossession);
 
         UE_LOG(LogInit, Log, "VFT initialized successfully.");
