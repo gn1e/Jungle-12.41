@@ -9,7 +9,7 @@
 
 DWORD WINAPI MainThread(LPVOID)
 {
-    debug = false;
+    debug = true;
 
     if (AllocConsole()) {
         SetConsoleTitleA("Jungle 12.41 || Initializing...");
