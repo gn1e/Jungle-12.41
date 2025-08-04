@@ -13,19 +13,21 @@
 using namespace std;
 using namespace SDK;
 
-static void (*ServerReplicateActors)(void*) = decltype(ServerReplicateActors)(__int64(getoffset(0x1023F60)));
+static void (*ServerReplicateActors)(void*) = decltype(ServerReplicateActors)(__int64(Imagebase(0x1023F60)));
 
 #define LogHooks       LogGameplay
 
 inline std::array<uint64_t, 5> NullFuncs = { 0x3ca10c0, 0x2d95e00, 0x3262100, 0x1e23840, 0x2d95dc0 };
 inline std::array<uint64_t, 2> RetOneFuncs = { 0x4155600, 0x2DBCBA0 };
 
-std::uintptr_t getoffset(std::uintptr_t offset) {
+std::uintptr_t Imagebase(std::uintptr_t rva) {
 	HMODULE hModule = GetModuleHandleW(nullptr);
 	if (!hModule) {
 		return 0;
 	}
-	return reinterpret_cast<std::uintptr_t>(hModule) + offset;
+
+	auto base = reinterpret_cast<std::uintptr_t>(hModule);
+	return base + rva;
 }
 
 //
@@ -96,20 +98,20 @@ BYTE* __fastcall ChangeGameSessionId()
 
 namespace Misc {
 	void HookAll() {
-		MH_CreateHook((LPVOID)getoffset(0x42C3ED0), TickFlush, (void**)&TickFlushOG);
-		MH_EnableHook((LPVOID)getoffset(0x42C3ED0));
-		MH_CreateHook((LPVOID)getoffset(0x108d740), DispatchReqHook, (void**)&DispatchReqOG);
-		MH_EnableHook((LPVOID)getoffset(0x108d740));
-		MH_CreateHook((LPVOID)getoffset(0x1e23840), ChangeGameSessionId, nullptr);
-		MH_EnableHook((LPVOID)getoffset(0x1e23840));
+		MH_CreateHook((LPVOID)Imagebase(0x42C3ED0), TickFlush, (void**)&TickFlushOG);
+		MH_EnableHook((LPVOID)Imagebase(0x42C3ED0));
+		MH_CreateHook((LPVOID)Imagebase(0x108d740), DispatchReqHook, (void**)&DispatchReqOG);
+		MH_EnableHook((LPVOID)Imagebase(0x108d740));
+		MH_CreateHook((LPVOID)Imagebase(0x1e23840), ChangeGameSessionId, nullptr);
+		MH_EnableHook((LPVOID)Imagebase(0x1e23840));
 		for (auto& Retone : RetOneFuncs) {
-			MH_CreateHook((LPVOID)getoffset(Retone), ReturnOne, nullptr);
-			MH_EnableHook((LPVOID)getoffset(Retone));
+			MH_CreateHook((LPVOID)Imagebase(Retone), ReturnOne, nullptr);
+			MH_EnableHook((LPVOID)Imagebase(Retone));
 		}
 
 		for (auto& NullFuncs : NullFuncs) {
-			MH_CreateHook((LPVOID)getoffset(NullFuncs), ReturnNull, nullptr);
-			MH_EnableHook((LPVOID)getoffset(NullFuncs));
+			MH_CreateHook((LPVOID)Imagebase(NullFuncs), ReturnNull, nullptr);
+			MH_EnableHook((LPVOID)Imagebase(NullFuncs));
 		}
 	}
 }

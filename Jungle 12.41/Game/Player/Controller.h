@@ -3,7 +3,7 @@
 #include "../../Other/logger.h"
 #include "Abilities.h"
 
-static void* (*ApplyCharacterCustomization)(void*, void*) = decltype(ApplyCharacterCustomization)(getoffset(0x175fe30));
+static void* (*ApplyCharacterCustomization)(void*, void*) = decltype(ApplyCharacterCustomization)(Imagebase(0x175fe30));
 static void ServerAcknowledgePossession(AFortPlayerControllerAthena* Controller, APawn* Pawn)
 {
 	Controller->AcknowledgedPawn = Pawn;

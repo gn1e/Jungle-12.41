@@ -5,9 +5,9 @@
 
 #define LogGameMode "LogGameMode"
 
-inline auto CreateNetDriver = (SDK::UNetDriver * (*)(SDK::UEngine*, SDK::UWorld*, SDK::FName)) (getoffset(0x4573990));
-inline auto InitListen = (bool (*)(SDK::UNetDriver*, SDK::UWorld*, SDK::FURL&, bool, UC::FString)) (getoffset(0xD44C40));
-inline auto SetWorld = (void (*)(SDK::UNetDriver*, SDK::UWorld*)) (getoffset(0x42C2B20));
+inline auto CreateNetDriver = (SDK::UNetDriver * (*)(SDK::UEngine*, SDK::UWorld*, SDK::FName)) (Imagebase(0x4573990));
+inline auto InitListen = (bool (*)(SDK::UNetDriver*, SDK::UWorld*, SDK::FURL&, bool, UC::FString)) (Imagebase(0xD44C40));
+inline auto SetWorld = (void (*)(SDK::UNetDriver*, SDK::UWorld*)) (Imagebase(0x42C2B20));
 
 static bool (*ReadyToStartMatchOG)(AFortGameModeAthena*); 
 bool ReadyToStartMatch(AFortGameModeAthena* GameMode)
@@ -105,9 +105,9 @@ APawn* SpawnDefaultPawnFor(AGameModeBase* GameMode, AController* NewPlayer, AAct
 
 namespace GameMode {
 	void HookAll() {
-		MH_CreateHook((LPVOID)getoffset(0x12f4e00), ReadyToStartMatch, (void**)&ReadyToStartMatchOG);
-		MH_EnableHook((LPVOID)getoffset(0x12f4e00));
-		MH_CreateHook((LPVOID)getoffset(0x12fdfa0), SpawnDefaultPawnFor, nullptr);
-		MH_EnableHook((LPVOID)getoffset(0x12fdfa0));
+		MH_CreateHook((LPVOID)Imagebase(0x12f4e00), ReadyToStartMatch, (void**)&ReadyToStartMatchOG);
+		MH_EnableHook((LPVOID)Imagebase(0x12f4e00));
+		MH_CreateHook((LPVOID)Imagebase(0x12fdfa0), SpawnDefaultPawnFor, nullptr);
+		MH_EnableHook((LPVOID)Imagebase(0x12fdfa0));
 	}
 }
