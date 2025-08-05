@@ -30,18 +30,14 @@ DWORD WINAPI MainThread(LPVOID)
     Misc::HookAll();
     GameMode::HookAll();
 
-    *(bool*)imagebase(0x804b659) = false; // GIsClient
+    *(bool*)imagebase(0x804b659) = true; // GIsClient
 
     UE_LOG(LogHooks, Log, "All hooks installed.");
 
-    ((UGameplayStatics*)UGameplayStatics::StaticClass()->DefaultObject)->OpenLevel(UWorld::GetWorld(), ((UKismetStringLibrary*)UKismetStringLibrary::StaticClass()->DefaultObject)->Conv_StringToName(TEXT("Apollo_Terrain")), true, FString());
+    
     UE_LOG(LogLevelLoad, Log, "Level is loading...");
-
-<<<<<<< HEAD
+    ((UGameplayStatics*)UGameplayStatics::StaticClass()->DefaultObject)->OpenLevel(UWorld::GetWorld(), ((UKismetStringLibrary*)UKismetStringLibrary::StaticClass()->DefaultObject)->Conv_StringToName(TEXT("Apollo_Terrain")), true, FString());
     UE_LOG(LogLevelLoad, Log, "Level has loaded!");
-    SettingsInfo.bReady = true;
-=======
->>>>>>> parent of 91fe44c (og)
     return 1;
 }
 
