@@ -34,7 +34,7 @@ namespace Controller {
     void HookAll()
     {
 		void** VFT = (void**)GetVFT(AAthena_PlayerController_C::StaticClass()->DefaultObject);
-        VirtualHook(VFT, 0x269, ServerReadyToStartMatch, reinterpret_cast<void**>(&ServerReadyToStartMatchOG));
+        // dont hook for now VirtualHook(VFT, 0x269, ServerReadyToStartMatch, reinterpret_cast<void**>(&ServerReadyToStartMatchOG));
         VirtualHook(VFT, Offsetts::ServerAcknowledgePossessionVft, ServerAcknowledgePossession);
 
         UE_LOG(LogInit, Log, "VFT initialized successfully.");
