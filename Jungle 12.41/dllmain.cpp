@@ -12,11 +12,13 @@ DWORD WINAPI MainThread(LPVOID)
     debug = true;
 
     if (AllocConsole()) {
-        SetConsoleTitleA("Jungle 12.41 || Initializing...");
         FILE* File = nullptr;
         freopen_s(&File, "CONOUT$", "w", stdout);
         stopfnlogs();
     }
+
+    SetConsoleTitleA("Jungle 12.41 || Initializing..."); // So it shows something at all nade...
+
 
     if (MH_Initialize() != MH_OK) {
         UE_LOG(LogInit, Error, "MinHook initialization failed.");
@@ -26,7 +28,7 @@ DWORD WINAPI MainThread(LPVOID)
 
     Sleep(5000);
 
-    Controller::HookAll();
+    //Controller::HookAll();
     Misc::HookAll();
     GameMode::HookAll();
 
