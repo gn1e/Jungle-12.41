@@ -22,9 +22,6 @@ void ServerReadyToStartMatch(AFortPlayerControllerAthena* PlayerController)
 		if (PlayerController)
 		{
 			auto PlayerState = (AFortPlayerStateAthena*)PlayerController->PlayerState;
-			if (PlayerState) {
-				Abilities::GrantAbilitySet(PlayerState);
-			}
 		}
 		return ServerReadyToStartMatchOG(PlayerController);
     }

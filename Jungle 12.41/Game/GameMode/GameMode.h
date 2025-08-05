@@ -9,19 +9,92 @@ inline auto CreateNetDriver = (SDK::UNetDriver * (*)(SDK::UEngine*, SDK::UWorld*
 inline auto InitListen = (bool (*)(SDK::UNetDriver*, SDK::UWorld*, SDK::FURL&, bool, SDK::FString&))(Imagebase(0xD44C40));
 inline auto SetWorld = (void (*)(SDK::UNetDriver*, SDK::UWorld*))(Imagebase(0x42C2B20));
 
-static bool (*ReadyToStartMatchOG)(AFortGameModeAthena* GameMode);
+inline UFortEngine* GEngine = *(UFortEngine**)(Imagebase(0x8155E78));
 
+inline UWorld* GetWorld()
+{
+    return *reinterpret_cast<UWorld**>(Imagebase(0x8158708));
+}
+
+static bool (*ReadyToStartMatchOG)(AFortGameModeAthena* GameMode);
 bool ReadyToStartMatch(AFortGameModeAthena* GameMode)
 {
-    UE_LOG(LogGameMode, Log, "ReadyToStartMatch called");
-
-    if (!GameMode) {
+    if (!GameMode)
+    {
         UE_LOG(LogGameMode, Error, "GameMode is null.");
         return false;
     }
 
+    if (GameMode)
+    {
+        static bool bListening = false;
+
+        if (!bListening)
+        {
+            SetConsoleTitleA("Jungle 12.41 || Getting NetDriver ready...");
+
+            FName NetDriverName = UKismetStringLibrary::Conv_StringToName(TEXT("GameNetDriver"));
+            UNetDriver* Driver = CreateNetDriver(GEngine, GetWorld(), NetDriverName);
+            Driver->World = GetWorld();
+
+            if (!Driver)
+            {
+                UE_LOG(LogGameMode, Error, "NetDriver creation failed.");
+                return false;
+            }
+
+            Driver->NetDriverName = NetDriverName;
+
+            FURL URL{};
+            URL.Port = 7777;
+            FString Error;
+
+            if (!InitListen(Driver, GetWorld(), URL, false, Error))
+            {
+                UE_LOG(LogGameMode, Error, "InitListen failed: {}", Error.ToString());
+                return false;
+            }
+
+            SetWorld(Driver, GetWorld());
+
+            GetWorld()->NetDriver = Driver;
+            for (int i = 0; i < GetWorld()->LevelCollections.Num(); i++)
+                GetWorld()->LevelCollections[i].NetDriver = Driver;
+
+            UFortPlaylistAthena* Playlist = nullptr;
+
+            if (PlaylistInfo.bSolos)
+                Playlist = UObject::FindObject<UFortPlaylistAthena>("FortPlaylistAthena Playlist_DefaultSolo.Playlist_DefaultSolo");
+            else if (PlaylistInfo.bDuos)
+                Playlist = UObject::FindObject<UFortPlaylistAthena>("FortPlaylistAthena Playlist_DefaultDuo.Playlist_DefaultDuo");
+            else if (PlaylistInfo.Arena.bSolos)
+                Playlist = UObject::FindObject<UFortPlaylistAthena>("FortPlaylistAthena Playlist_ShowdownAlt_Solo.Playlist_ShowdownAlt_Solo");
+
+            if (Playlist)
+            {
+                auto GameState = (AFortGameStateAthena*)GetWorld()->GameState;
+                GameState->CurrentPlaylistInfo.BasePlaylist = Playlist;
+                GameState->CurrentPlaylistInfo.OverridePlaylist = Playlist;
+                GameState->CurrentPlaylistInfo.PlaylistReplicationKey++;
+                GameState->CurrentPlaylistInfo.MarkArrayDirty();
+
+                GameState->CurrentPlaylistId = Playlist->PlaylistId;
+                GameMode->CurrentPlaylistId = Playlist->PlaylistId;
+                GameMode->CurrentPlaylistName = Playlist->PlaylistName;
+
+                GameState->AirCraftBehavior = Playlist->AirCraftBehavior;
+                GameState->CachedSafeZoneStartUp = Playlist->SafeZoneStartUp;
+                GameState->bGameModeWillSkipAircraft = Playlist->bSkipAircraft;
+            }
+
+            GameMode->bWorldIsReady = true;
+            bListening = true;
+
+            SetConsoleTitleA("Jungle 12.41 || Listening");
+        }
+    }
     int AliveCount = GameMode->AlivePlayers.Num();
-    UE_LOG(LogGameMode, Log, "ReadyToStartMatch is Ready!");
+
 
     return AliveCount > 0;
 }
