@@ -15,11 +15,8 @@ class Settings {
 public:
     bool bLategame = true;
     bool bInfiniteMaterials = true;
-    bool bReady = false;
     int Port = 7777;
 };
-
-
 
 inline Playlists PlaylistInfo;
 inline Settings SettingsInfo;

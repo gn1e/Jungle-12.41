@@ -12,13 +12,12 @@ DWORD WINAPI MainThread(LPVOID)
     debug = true;
 
     if (AllocConsole()) {
+        SetConsoleTitleA("Jungle 12.41 || Initializing...");
         FILE* File = nullptr;
         freopen_s(&File, "CONOUT$", "w", stdout);
         stopfnlogs();
     }
 
-
-    SetConsoleTitleA("Jungle 12.41 || Initializing...");
     if (MH_Initialize() != MH_OK) {
         UE_LOG(LogInit, Error, "MinHook initialization failed.");
         return 1;
@@ -27,19 +26,22 @@ DWORD WINAPI MainThread(LPVOID)
 
     Sleep(5000);
 
-    *(bool*)imagebase(0x804b659) = false; // GIsClient
-
     Controller::HookAll();
     Misc::HookAll();
     GameMode::HookAll();
 
-    UE_LOG(LogHooks, Log, "All hooks installed.");
-    UE_LOG(LogLevelLoad, Log, "Level is loading...");
-    GetWorld()->OwningGameInstance->LocalPlayers.Remove(0);
-    ((UGameplayStatics*)UGameplayStatics::StaticClass()->DefaultObject)->OpenLevel(GetWorld(), ((UKismetStringLibrary*)UKismetStringLibrary::StaticClass()->DefaultObject)->Conv_StringToName(TEXT("Apollo_Terrain")), false, FString());
+    *(bool*)imagebase(0x804b659) = false; // GIsClient
 
+    UE_LOG(LogHooks, Log, "All hooks installed.");
+
+    ((UGameplayStatics*)UGameplayStatics::StaticClass()->DefaultObject)->OpenLevel(UWorld::GetWorld(), ((UKismetStringLibrary*)UKismetStringLibrary::StaticClass()->DefaultObject)->Conv_StringToName(TEXT("Apollo_Terrain")), true, FString());
+    UE_LOG(LogLevelLoad, Log, "Level is loading...");
+
+<<<<<<< HEAD
     UE_LOG(LogLevelLoad, Log, "Level has loaded!");
     SettingsInfo.bReady = true;
+=======
+>>>>>>> parent of 91fe44c (og)
     return 1;
 }
 

@@ -155,7 +155,6 @@
     <ClInclude Include="Other\globals.h" />
     <ClInclude Include="Other\hooks.h" />
     <ClInclude Include="Other\logger.h" />
-    <ClInclude Include="Other\utils.h" />
     <ClInclude Include="SDK\PropertyFixup.hpp" />
     <ClInclude Include="SDK\SDK.hpp" />
     <ClInclude Include="SDK\SDK\Basic.hpp" />
