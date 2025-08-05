@@ -38,10 +38,6 @@ DWORD WINAPI MainThread(LPVOID)
     GetWorld()->OwningGameInstance->LocalPlayers.Remove(0);
     ((UGameplayStatics*)UGameplayStatics::StaticClass()->DefaultObject)->OpenLevel(GetWorld(), ((UKismetStringLibrary*)UKismetStringLibrary::StaticClass()->DefaultObject)->Conv_StringToName(TEXT("Apollo_Terrain")), false, FString());
 
-    while (!GetWorld() || !GetWorld()->PersistentLevel) {
-        Sleep(100);
-    } // Wait till level loads so rtsm wont crash@
-
     UE_LOG(LogLevelLoad, Log, "Level has loaded!");
     SettingsInfo.bReady = true;
     return 1;

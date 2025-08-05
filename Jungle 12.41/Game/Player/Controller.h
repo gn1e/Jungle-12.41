@@ -18,14 +18,16 @@ static void ServerAcknowledgePossession(AFortPlayerControllerAthena* Controller,
 void (*ServerReadyToStartMatchOG)(AController*);
 void ServerReadyToStartMatch(AFortPlayerControllerAthena* PlayerController)
 {
-	if (PlayerController)
-	{
-		auto PlayerState = (AFortPlayerStateAthena*)PlayerController->PlayerState;
-		if (PlayerState) {
-			Abilities::GrantAbilitySet(PlayerState);
+	if (ServerReadyToStartMatchOG){
+		if (PlayerController)
+		{
+			auto PlayerState = (AFortPlayerStateAthena*)PlayerController->PlayerState;
+			if (PlayerState) {
+				Abilities::GrantAbilitySet(PlayerState);
+			}
 		}
-	}
-	return ServerReadyToStartMatchOG(PlayerController);
+		return ServerReadyToStartMatchOG(PlayerController);
+    }
 }
 
 
@@ -34,7 +36,7 @@ namespace Controller {
     void HookAll()
     {
 		void** VFT = (void**)GetVFT(AAthena_PlayerController_C::StaticClass()->DefaultObject);
-        // dont hook for now VirtualHook(VFT, 0x269, ServerReadyToStartMatch, reinterpret_cast<void**>(&ServerReadyToStartMatchOG));
+        VirtualHook(VFT, 0x269, ServerReadyToStartMatch, reinterpret_cast<void**>(&ServerReadyToStartMatchOG));
         VirtualHook(VFT, Offsetts::ServerAcknowledgePossessionVft, ServerAcknowledgePossession);
 
         UE_LOG(LogInit, Log, "VFT initialized successfully.");
