@@ -37,12 +37,14 @@ static void (*ServerReplicateActors)(void*) = decltype(ServerReplicateActors)(__
 
 AFortGameModeAthena* GetGameMode()
 {
-	return (AFortGameModeAthena*)UWorld::GetWorld()->AuthorityGameMode;
+	UWorld* World = UWorld::GetWorld();
+	return World ? (AFortGameModeAthena*)World->AuthorityGameMode : nullptr;
 }
 
 AFortGameStateAthena* GetGameState()
 {
-	return (AFortGameStateAthena*)UWorld::GetWorld()->GameState;
+	UWorld* World = UWorld::GetWorld();
+	return (AFortGameStateAthena*)World->GameState;
 }
 
 //
@@ -57,9 +59,9 @@ inline void VirtualHook(void** VFT, int Index, LPVOID Hook, void** OG = nullptr)
 		*OG = VFT[Index];
 
 	DWORD Protect;
-	VirtualProtect(VFT[Index], sizeof(uintptr_t), PAGE_EXECUTE_READWRITE, &Protect);
+	VirtualProtect(&VFT[Index], sizeof(void*), PAGE_EXECUTE_READWRITE, &Protect);
 	VFT[Index] = Hook;
-	VirtualProtect(VFT[Index], sizeof(uintptr_t), Protect, &Protect);
+	VirtualProtect(&VFT[Index], sizeof(void*), Protect, &Protect);
 }
 
 //

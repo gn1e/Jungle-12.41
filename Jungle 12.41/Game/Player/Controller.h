@@ -9,10 +9,15 @@
 #define LogLevelLoad   LogWorld
 
 static void* (*ApplyCharacterCustomization)(void*, void*) = decltype(ApplyCharacterCustomization)(Imagebase(0x2363ff0)); // Fix offset
-static void ServerAcknowledgePossession(AFortPlayerControllerAthena* Controller, APawn* Pawn)
+static void ServerAcknowledgePossession(AFortPlayerControllerAthena* Controller, APawn* Pawn, AController* InController)
 {
 	Controller->AcknowledgedPawn = Pawn;
-	ApplyCharacterCustomization(Controller->PlayerState, Pawn); // Nade says its fine but uhh i dont need we need to return the PS
+    auto PC = Cast<AFortPlayerControllerAthena>(InController);
+    if (!PC) {
+        UE_LOG(LogInit, Error, "PC Returned false");
+        return;
+    }
+	ApplyCharacterCustomization(PC, Pawn); // Im always right.
 }
 
 void (*ServerReadyToStartMatchOG)(AController*);
@@ -20,23 +25,22 @@ void ServerReadyToStartMatch(AController* InController)
 {
     // So Kicking is possible, and also checking if its even accesible :sob:
     auto PC = Cast<AFortPlayerControllerAthena>(InController);
-    if (!PC)
+    if (!PC) {
+        UE_LOG(LogInit, Error,("PC Returned false"));
         return;
-
-    // Casting the playercontroller then checking if its even there
-    auto PlayerController = Cast<AFortPlayerControllerAthena>(InController);
-    if (!PlayerController)
-        return;
+    }
 
     // Casting the playerstate then checking if its even there
-    auto PlayerState = Cast<AFortPlayerStateAthena>(PlayerController->PlayerState);
-    if (!PlayerState)
+    auto PlayerState = Cast<AFortPlayerStateAthena>(PC->PlayerState);
+    if (!PlayerState) {
+        UE_LOG(LogInit, Error, ("PS Returned false"));
         return;
+    }
 
     if (GetGameState()->GamePhase >= EAthenaGamePhase::Aircraft)
     {
         // Made this so if the matchmaker handle fails its still gonna kick a player.
-        PlayerController->ClientReturnToMainMenu(L"A match already started, please wait till it finishes and check the server-status channel in our discord!");
+        PC->ClientReturnToMainMenu(L"A match already started, please wait till it finishes and check the server-status channel in our discord!");
         return;
     }
 

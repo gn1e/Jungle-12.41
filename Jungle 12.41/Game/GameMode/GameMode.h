@@ -3,7 +3,9 @@
 #include "..\..\Other\logger.h"
 #include "..\..\Other\globals.h"
 #include "..\..\Other\hooks.h"
+
 #define LogGameMode "LogGameMode"
+#define LogLevelLoad   LogWorld
 
 inline auto CreateNetDriver = (SDK::UNetDriver * (*)(SDK::UEngine*, SDK::UWorld*, SDK::FName))(Imagebase(0x4573990));
 inline auto InitListen = (bool (*)(SDK::UNetDriver*, SDK::UWorld*, SDK::FURL&, bool, SDK::FString&))(Imagebase(0xD44C40));
@@ -19,6 +21,8 @@ inline UWorld* GetWorld()
 static bool (*ReadyToStartMatchOG)(AFortGameModeAthena* GameMode);
 bool ReadyToStartMatch(AFortGameModeAthena* GameMode)
 {
+    UWorld* World = GetWorld();
+
     if (!GameMode)
     {
         UE_LOG(LogGameMode, Error, "GameMode is null.");
@@ -33,16 +37,19 @@ bool ReadyToStartMatch(AFortGameModeAthena* GameMode)
         {
             SetConsoleTitleA("Jungle 12.41 || Getting NetDriver ready...");
 
+
+
             FName NetDriverName = UKismetStringLibrary::Conv_StringToName(TEXT("GameNetDriver"));
             UNetDriver* Driver = CreateNetDriver(GEngine, GetWorld(), NetDriverName);
-            Driver->World = GetWorld();
 
+            // Act a fool.
             if (!Driver)
             {
                 UE_LOG(LogGameMode, Error, "NetDriver creation failed.");
                 return false;
             }
 
+            Driver->World = GetWorld();
             Driver->NetDriverName = NetDriverName;
 
             FURL URL{};
@@ -55,11 +62,11 @@ bool ReadyToStartMatch(AFortGameModeAthena* GameMode)
                 return false;
             }
 
-            SetWorld(Driver, GetWorld());
+            SetWorld(Driver, World);
 
-            GetWorld()->NetDriver = Driver;
+            World->NetDriver = Driver;
             for (int i = 0; i < GetWorld()->LevelCollections.Num(); i++)
-                GetWorld()->LevelCollections[i].NetDriver = Driver;
+                World->LevelCollections[i].NetDriver = Driver;
 
             UFortPlaylistAthena* Playlist = nullptr;
 
@@ -72,7 +79,7 @@ bool ReadyToStartMatch(AFortGameModeAthena* GameMode)
 
             if (Playlist)
             {
-                auto GameState = (AFortGameStateAthena*)GetWorld()->GameState;
+                auto GameState = (AFortGameStateAthena*)World->GameState;
                 GameState->CurrentPlaylistInfo.BasePlaylist = Playlist;
                 GameState->CurrentPlaylistInfo.OverridePlaylist = Playlist;
                 GameState->CurrentPlaylistInfo.PlaylistReplicationKey++;
@@ -90,6 +97,7 @@ bool ReadyToStartMatch(AFortGameModeAthena* GameMode)
             GameMode->bWorldIsReady = true;
             bListening = true;
 
+            UE_LOG(LogLevelLoad, Log, "GS Listening on 7777");
             SetConsoleTitleA("Jungle 12.41 || Listening");
         }
     }
@@ -108,7 +116,7 @@ APawn* SpawnDefaultPawnFor(AGameModeBase* GameMode, AController* NewPlayer, AAct
 
 		return GameMode->SpawnDefaultPawnAtTransform(NewPlayer, GetTransform);
 	}
-	return 0;
+	return nullptr;
 }
 
 namespace GameMode {
