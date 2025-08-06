@@ -28,7 +28,7 @@ DWORD WINAPI MainThread(LPVOID)
 
     Sleep(5000);
 
-    //Controller::HookAll();
+    Controller::HookAll();
     Misc::HookAll();
     GameMode::HookAll();
 
