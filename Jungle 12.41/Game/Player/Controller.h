@@ -9,38 +9,33 @@
 #define LogLevelLoad   LogWorld
 
 static void* (*ApplyCharacterCustomization)(void*, void*) = decltype(ApplyCharacterCustomization)(Imagebase(0x2363ff0)); // Fix offset
-static void ServerAcknowledgePossession(AFortPlayerControllerAthena* Controller, APawn* Pawn, AController* InController)
+static void ServerAcknowledgePossession(AFortPlayerControllerAthena* Controller, APawn* Pawn)
 {
 	Controller->AcknowledgedPawn = Pawn;
-    auto PC = Cast<AFortPlayerControllerAthena>(InController);
-    if (!PC) {
-        UE_LOG(LogInit, Error, "PC Returned false");
-        return;
-    }
-	ApplyCharacterCustomization(PC, Pawn); // Im always right.
+	ApplyCharacterCustomization(Controller->PlayerState, Pawn);
 }
 
-void (*ServerReadyToStartMatchOG)(AController*);
-void ServerReadyToStartMatch(AController* InController)
+void (*ServerReadyToStartMatchOG)(AFortPlayerControllerAthena* PC);
+void ServerReadyToStartMatch(AFortPlayerControllerAthena* PC)
 {
-    // So Kicking is possible, and also checking if its even accesible :sob:
-    auto PC = Cast<AFortPlayerControllerAthena>(InController);
-    if (!PC) {
-        UE_LOG(LogInit, Error,("PC Returned false"));
+    if (!PC)
+    {
+        UE_LOG(LogInit, Error, ("PC Returned false"));
         return;
     }
 
-    // Casting the playerstate then checking if its even there
-    auto PlayerState = Cast<AFortPlayerStateAthena>(PC->PlayerState);
+    auto PlayerState = (AFortPlayerStateAthena*)PC->PlayerState;
     if (!PlayerState) {
         UE_LOG(LogInit, Error, ("PS Returned false"));
         return;
     }
 
+    Abilities::GrantAbilities(PC);
+
     if (GetGameState()->GamePhase >= EAthenaGamePhase::Aircraft)
     {
         // Made this so if the matchmaker handle fails its still gonna kick a player.
-        PC->ClientReturnToMainMenu(L"A match already started, please wait till it finishes and check the server-status channel in our discord!");
+        PC->ClientReturnToMainMenu(L"[JUNGLE]\nThis match has already begun.\nPlease return to the lobby and queue again.");
         return;
     }
 

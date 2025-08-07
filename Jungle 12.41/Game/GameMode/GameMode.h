@@ -32,12 +32,56 @@ bool ReadyToStartMatch(AFortGameModeAthena* GameMode)
     if (GameMode)
     {
         static bool bListening = false;
+        static bool bLoadedPlaylist = false;
+        auto GameState = (AFortGameStateAthena*)World->GameState;
+
+        if (!bLoadedPlaylist) {
+            bLoadedPlaylist = true;
+            UFortPlaylistAthena* Playlist = nullptr;
+
+            if (PlaylistInfo.bSolos)
+                Playlist = UObject::FindObject<UFortPlaylistAthena>("FortPlaylistAthena Playlist_DefaultSolo.Playlist_DefaultSolo");
+            else if (PlaylistInfo.bDuos)
+                Playlist = UObject::FindObject<UFortPlaylistAthena>("FortPlaylistAthena Playlist_DefaultDuo.Playlist_DefaultDuo");
+            else if (PlaylistInfo.Arena.bSolos) {
+                Playlist = UObject::FindObject<UFortPlaylistAthena>("FortPlaylistAthena Playlist_ShowdownAlt_Solo.Playlist_ShowdownAlt_Solo");
+
+                // skunky??????
+                FPlaylistUIExtension Extension;
+                Extension.Slot = EPlaylistUIExtensionSlot::Primary;
+                Extension.WidgetClass.ObjectID.AssetPathName = UKismetStringLibrary::Conv_StringToName(TEXT("/Game/UI/Frontend/Showdown/ShowdownScoringHUD.ShowdownScoringHUD_C"));
+
+                Playlist->UIExtensions.Add(Extension);
+
+                GameState->EventTournamentRound = EEventTournamentRound::Arena;
+                GameState->OnRep_EventTournamentRound();
+            }
+
+            if (Playlist)
+            {
+                GameState->CurrentPlaylistInfo.BasePlaylist = Playlist;
+                GameState->CurrentPlaylistInfo.OverridePlaylist = Playlist;
+                GameState->CurrentPlaylistInfo.PlaylistReplicationKey++;
+                GameState->CurrentPlaylistInfo.MarkArrayDirty();
+
+                GameState->CurrentPlaylistId = Playlist->PlaylistId;
+                GameMode->CurrentPlaylistId = Playlist->PlaylistId;
+                GameMode->CurrentPlaylistName = Playlist->PlaylistName;
+
+                GameState->AirCraftBehavior = Playlist->AirCraftBehavior;
+                GameState->CachedSafeZoneStartUp = Playlist->SafeZoneStartUp;
+                GameState->bGameModeWillSkipAircraft = Playlist->bSkipAircraft;
+            }
+        }
+
+        if (!GameState->MapInfo)
+            return false;
 
         if (!bListening)
         {
             SetConsoleTitleA("Jungle 12.41 || Getting NetDriver ready...");
-
-
+            GameState->OnRep_CurrentPlaylistId();
+            GameState->OnRep_CurrentPlaylistInfo();
 
             FName NetDriverName = UKismetStringLibrary::Conv_StringToName(TEXT("GameNetDriver"));
             UNetDriver* Driver = CreateNetDriver(GEngine, GetWorld(), NetDriverName);
@@ -67,32 +111,6 @@ bool ReadyToStartMatch(AFortGameModeAthena* GameMode)
             World->NetDriver = Driver;
             for (int i = 0; i < GetWorld()->LevelCollections.Num(); i++)
                 World->LevelCollections[i].NetDriver = Driver;
-
-            UFortPlaylistAthena* Playlist = nullptr;
-
-            if (PlaylistInfo.bSolos)
-                Playlist = UObject::FindObject<UFortPlaylistAthena>("FortPlaylistAthena Playlist_DefaultSolo.Playlist_DefaultSolo");
-            else if (PlaylistInfo.bDuos)
-                Playlist = UObject::FindObject<UFortPlaylistAthena>("FortPlaylistAthena Playlist_DefaultDuo.Playlist_DefaultDuo");
-            else if (PlaylistInfo.Arena.bSolos)
-                Playlist = UObject::FindObject<UFortPlaylistAthena>("FortPlaylistAthena Playlist_ShowdownAlt_Solo.Playlist_ShowdownAlt_Solo");
-
-            if (Playlist)
-            {
-                auto GameState = (AFortGameStateAthena*)World->GameState;
-                GameState->CurrentPlaylistInfo.BasePlaylist = Playlist;
-                GameState->CurrentPlaylistInfo.OverridePlaylist = Playlist;
-                GameState->CurrentPlaylistInfo.PlaylistReplicationKey++;
-                GameState->CurrentPlaylistInfo.MarkArrayDirty();
-
-                GameState->CurrentPlaylistId = Playlist->PlaylistId;
-                GameMode->CurrentPlaylistId = Playlist->PlaylistId;
-                GameMode->CurrentPlaylistName = Playlist->PlaylistName;
-
-                GameState->AirCraftBehavior = Playlist->AirCraftBehavior;
-                GameState->CachedSafeZoneStartUp = Playlist->SafeZoneStartUp;
-                GameState->bGameModeWillSkipAircraft = Playlist->bSkipAircraft;
-            }
 
             GameMode->bWorldIsReady = true;
             bListening = true;
