@@ -1,22 +1,14 @@
 #pragma once
-#include <iostream>
-#include <format>
-#include <string>
-#include <fstream>
-#include <mutex>
-#include <Windows.h>
-
-inline bool debug = false;
 
 FILE* stream = nullptr;
 std::mutex logMutex;
 
-void stopfnlogs() {
+void StopFortniteLogs() {
     freopen_s(&stream, "NUL", "w", stdout);
     freopen_s(&stream, "NUL", "w", stderr);
 }
 
-void restorelogs() {
+void RestoreFortniteLogs() {
     freopen_s(&stream, "CONOUT$", "w", stdout);
     freopen_s(&stream, "CONOUT$", "w", stderr);
 }
@@ -25,7 +17,6 @@ enum class LogLevel {
     Log,
     Warning,
     Error,
-    Debug,
     Fatal
 };
 
@@ -33,7 +24,6 @@ inline const char* LogLevelToString(LogLevel level) {
     switch (level) {
     case LogLevel::Warning: return "Warning: ";
     case LogLevel::Error:   return "Error: ";
-    case LogLevel::Debug:   return "Debug: ";
     case LogLevel::Fatal:   return "Fatal: ";
     default: return "";
     }
@@ -41,8 +31,6 @@ inline const char* LogLevelToString(LogLevel level) {
 
 template<typename... Args>
 void UELog(const char* category, LogLevel level, const std::string& format, Args&&... args) {
-    if (level == LogLevel::Debug && !debug) return;
-
     std::string formatted = std::vformat(format, std::make_format_args(args...));
     std::string finalLog = std::format("{}: {}{}", category, LogLevelToString(level), formatted);
 
@@ -54,9 +42,9 @@ void UELog(const char* category, LogLevel level, const std::string& format, Args
             logFile << finalLog << "\n";
         }
 
-        restorelogs();
+        RestoreFortniteLogs();
         std::cout << finalLog << "\n";
-        stopfnlogs();
+        StopFortniteLogs();
     }
 }
 
@@ -65,6 +53,11 @@ void UELog(const char* category, LogLevel level, const std::string& format, Args
 #define LogGameplay    "LogGameplay"
 #define LogWorld       "LogWorld"
 #define LogInit        "LogInit"
+
+
+#define LogInit        LogStartup
+#define LogHooks       LogGameplay
+#define LogLevelLoad   LogWorld
 
 #define UE_LOG(Category, Level, Format, ...) \
     UELog(Category, LogLevel::Level, Format, ##__VA_ARGS__)

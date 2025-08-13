@@ -1,24 +1,14 @@
-#include "framework.h"
-#include "Game/GameMode/GameMode.h"
-#include "Game/Player/Controller.h"
-#include "Other/logger.h"
-
-#define LogInit        LogStartup
-#define LogHooks       LogGameplay
-#define LogLevelLoad   LogWorld
+#include "includes.h"
 
 DWORD WINAPI MainThread(LPVOID)
 {
-    debug = true;
-
     if (AllocConsole()) {
         FILE* File = nullptr;
         freopen_s(&File, "CONOUT$", "w", stdout);
-        stopfnlogs();
+        StopFortniteLogs();
     }
 
-    SetConsoleTitleA("Jungle 12.41 || Initializing..."); // So it shows something at all nade...
-
+    SetConsoleTitleA("Jungle 12.41 || Initializing...");
 
     if (MH_Initialize() != MH_OK) {
         UE_LOG(LogInit, Error, "MinHook initialization failed.");
@@ -28,35 +18,32 @@ DWORD WINAPI MainThread(LPVOID)
 
     Sleep(5000);
 
-    Controller::HookAll();
-    Misc::HookAll();
-    Abilities::HookAll();
-    GameMode::HookAll();
-
-    *(bool*)imagebase(0x804b659) = true; // GIsClient
-
-    UE_LOG(LogHooks, Log, "All hooks installed.");
-
-    
+    UWorld::GetWorld()->OwningGameInstance->LocalPlayers.Remove(0);
     UE_LOG(LogLevelLoad, Log, "Level is loading...");
-    ((UGameplayStatics*)UGameplayStatics::StaticClass()->DefaultObject)->OpenLevel(UWorld::GetWorld(), ((UKismetStringLibrary*)UKismetStringLibrary::StaticClass()->DefaultObject)->Conv_StringToName(TEXT("Apollo_Terrain")), true, FString());
+    UKismetSystemLibrary::ExecuteConsoleCommand(UWorld::GetWorld(), L"open Apollo_Terrain", nullptr);
     UE_LOG(LogLevelLoad, Log, "Level has loaded!");
+
+    Hooking::Hook(ImageBase(0x4640A30), ReadyToStartMatch, nullptr);
+
+    MH_EnableHook(MH_ALL_HOOKS);
+    
+    UE_LOG(LogHooks, Log, "All hooks installed.");
+    
     return 1;
 }
 
-
-BOOL APIENTRY DllMain(HMODULE hModule, DWORD ul_reason_for_call, LPVOID)
+BOOL APIENTRY DllMain(HMODULE hModule, DWORD  ul_reason_for_call, LPVOID lpReserved)
 {
     switch (ul_reason_for_call)
     {
     case DLL_PROCESS_ATTACH:
-        DisableThreadLibraryCalls(hModule);
-        CreateThread(nullptr, 0, MainThread, nullptr, 0, nullptr);
-        break;
+        CreateThread(0, 0, MainThread, 0, 0, 0);
     case DLL_THREAD_ATTACH:
     case DLL_THREAD_DETACH:
     case DLL_PROCESS_DETACH:
         break;
     }
+	
     return TRUE;
 }
+

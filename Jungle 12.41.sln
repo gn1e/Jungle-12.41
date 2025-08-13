@@ -1,31 +1,22 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.10.35122.118
-MinimumVisualStudioVersion = 10.0.40219.1
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Jungle 12.41", "Jungle 12.41\Jungle 12.41.vcxproj", "{772A8632-B5F1-4FA6-8FE5-269A12085C84}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Jungle 12.41", "Jungle 12.41\Jungle 12.41.vcxproj", "{9009FEA4-85B0-4480-84AC-955671547F6E}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Win32 = Debug|Win32
 		Debug|x64 = Debug|x64
-		Debug|x86 = Debug|x86
+		Release|Win32 = Release|Win32
 		Release|x64 = Release|x64
-		Release|x86 = Release|x86
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{772A8632-B5F1-4FA6-8FE5-269A12085C84}.Debug|x64.ActiveCfg = Debug|x64
-		{772A8632-B5F1-4FA6-8FE5-269A12085C84}.Debug|x64.Build.0 = Debug|x64
-		{772A8632-B5F1-4FA6-8FE5-269A12085C84}.Debug|x86.ActiveCfg = Debug|Win32
-		{772A8632-B5F1-4FA6-8FE5-269A12085C84}.Debug|x86.Build.0 = Debug|Win32
-		{772A8632-B5F1-4FA6-8FE5-269A12085C84}.Release|x64.ActiveCfg = Release|x64
-		{772A8632-B5F1-4FA6-8FE5-269A12085C84}.Release|x64.Build.0 = Release|x64
-		{772A8632-B5F1-4FA6-8FE5-269A12085C84}.Release|x86.ActiveCfg = Release|Win32
-		{772A8632-B5F1-4FA6-8FE5-269A12085C84}.Release|x86.Build.0 = Release|Win32
-	EndGlobalSection
-	GlobalSection(SolutionProperties) = preSolution
-		HideSolutionNode = FALSE
-	EndGlobalSection
-	GlobalSection(ExtensibilityGlobals) = postSolution
-		SolutionGuid = {00313D87-A572-46C8-9BB6-1A0C34B803D6}
+		{9009FEA4-85B0-4480-84AC-955671547F6E}.Debug|Win32.ActiveCfg = Debug|Win32
+		{9009FEA4-85B0-4480-84AC-955671547F6E}.Debug|Win32.Build.0 = Debug|Win32
+		{9009FEA4-85B0-4480-84AC-955671547F6E}.Debug|x64.ActiveCfg = Debug|x64
+		{9009FEA4-85B0-4480-84AC-955671547F6E}.Debug|x64.Build.0 = Debug|x64
+		{9009FEA4-85B0-4480-84AC-955671547F6E}.Release|Win32.ActiveCfg = Release|Win32
+		{9009FEA4-85B0-4480-84AC-955671547F6E}.Release|Win32.Build.0 = Release|Win32
+		{9009FEA4-85B0-4480-84AC-955671547F6E}.Release|x64.ActiveCfg = Release|x64
+		{9009FEA4-85B0-4480-84AC-955671547F6E}.Release|x64.Build.0 = Release|x64
 	EndGlobalSection
 EndGlobal

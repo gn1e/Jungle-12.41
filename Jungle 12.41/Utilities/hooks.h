@@ -1,0 +1,33 @@
+#pragma once
+
+bool ReturnOne() { return 1; }
+bool ReturnNull() { return nullptr; } 
+
+std::uintptr_t ImageBase(std::uintptr_t rva) {
+    HMODULE hModule = GetModuleHandleW(nullptr);
+    if (!hModule) {
+        return 0;
+    }
+
+    auto base = reinterpret_cast<std::uintptr_t>(hModule);
+    return base + rva;
+}
+
+namespace Hooking
+{
+    inline void Hook(uintptr_t Address, void* Hook, void** OG)
+    {
+        MH_CreateHook(LPVOID(Address), Hook, OG);
+    }
+
+    inline void Null(uintptr_t Address)
+    {
+        MH_CreateHook(LPVOID(Address), ReturnNull, nullptr);
+    }
+
+    inline void ReturnOne(uintptr_t Address)
+    {
+        MH_CreateHook(LPVOID(Address), ReturnOne, nullptr);
+    }
+}
+
