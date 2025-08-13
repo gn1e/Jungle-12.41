@@ -17,3 +17,4 @@
 #include "Utilities/misc.h"
 
 #include "Game/GameMode/GameMode.h"
+#include "Game/Player/Controller.h"

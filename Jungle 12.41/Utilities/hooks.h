@@ -1,7 +1,7 @@
 #pragma once
 
-bool ReturnOne() { return 1; }
-bool ReturnNull() { return nullptr; } 
+bool ReturnTrue() { return true; }
+void* ReturnNull() { return nullptr; } 
 
 std::uintptr_t ImageBase(std::uintptr_t rva) {
     HMODULE hModule = GetModuleHandleW(nullptr);
@@ -25,9 +25,9 @@ namespace Hooking
         MH_CreateHook(LPVOID(Address), ReturnNull, nullptr);
     }
 
-    inline void ReturnOne(uintptr_t Address)
+    inline void ReturnTrue(uintptr_t Address)
     {
-        MH_CreateHook(LPVOID(Address), ReturnOne, nullptr);
+        MH_CreateHook(LPVOID(Address), ReturnTrue, nullptr);
     }
 }
 

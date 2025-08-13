@@ -70,7 +70,8 @@ bool ReadyToStartMatch(AFortGameModeAthena* GameMode)
 
     bool Ret = GameMode->AlivePlayers.Num() > 0;
 
-    if (!Ret) {
+    if (!Ret)
+    {
         float TimeSeconds = UGameplayStatics::GetTimeSeconds(UWorld::GetWorld());
         float Duration = 180.f;
 
@@ -81,4 +82,15 @@ bool ReadyToStartMatch(AFortGameModeAthena* GameMode)
     }
 
     return Ret;
+}
+
+APawn* SpawnDefaultPawnFor(AGameMode* GameMode, AFortPlayerController* NewPlayer, AActor* SpawnLocation)
+{
+    if (NewPlayer && SpawnLocation)
+    {
+        FTransform Transform = SpawnLocation->GetTransform();
+        return GameMode->SpawnDefaultPawnAtTransform(NewPlayer, Transform);
+    }
+
+    return nullptr;
 }

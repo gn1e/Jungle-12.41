@@ -182,14 +182,12 @@
   <ItemGroup>
     <ClInclude Include="Dependencies\MinHook.h" />
     <ClInclude Include="Game\GameMode\GameMode.h" />
+    <ClInclude Include="Game\Player\Controller.h" />
     <ClInclude Include="includes.h" />
     <ClInclude Include="Utilities\hooks.h" />
     <ClInclude Include="SDK\SDK.hpp" />
     <ClInclude Include="Utilities\logger.h" />
     <ClInclude Include="Utilities\misc.h" />
-  </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Game\Player\" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
