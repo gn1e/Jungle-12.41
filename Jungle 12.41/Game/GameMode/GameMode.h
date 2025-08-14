@@ -94,3 +94,12 @@ APawn* SpawnDefaultPawnFor(AGameMode* GameMode, AFortPlayerController* NewPlayer
 
     return nullptr;
 }
+
+namespace GameMode
+{
+    void HookAll()
+    {
+        Hooking::Hook(ImageBase(0x4640A30), ReadyToStartMatch, nullptr);
+        Hooking::Hook(ImageBase(0x18F6250), SpawnDefaultPawnFor, nullptr);
+    }
+}

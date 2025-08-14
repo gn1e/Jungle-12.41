@@ -29,5 +29,16 @@ namespace Hooking
     {
         MH_CreateHook(LPVOID(Address), ReturnTrue, nullptr);
     }
+
+    inline void VFT(void** VFT, int Index, LPVOID Hook, void** OG = nullptr)
+    {
+        if (OG)
+            *OG = VFT[Index];
+
+        DWORD Protect;
+        VirtualProtect(&VFT[Index], sizeof(void*), PAGE_EXECUTE_READWRITE, &Protect);
+        VFT[Index] = Hook;
+        VirtualProtect(&VFT[Index], sizeof(void*), Protect, &Protect);
+    }
 }
 

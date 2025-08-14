@@ -31,21 +31,11 @@ inline const char* LogLevelToString(LogLevel level) {
 
 template<typename... Args>
 void UELog(const char* category, LogLevel level, const std::string& format, Args&&... args) {
+    RestoreFortniteLogs();
+
     std::string formatted = std::vformat(format, std::make_format_args(args...));
-    std::string finalLog = std::format("{}: {}{}", category, LogLevelToString(level), formatted);
-
-    {
-        std::lock_guard<std::mutex> lock(logMutex);
-
-        std::ofstream logFile("jungle.log", std::ios::app);
-        if (logFile.is_open()) {
-            logFile << finalLog << "\n";
-        }
-
-        RestoreFortniteLogs();
-        std::cout << finalLog << "\n";
-        StopFortniteLogs();
-    }
+    std::cout << std::format("{}: {}{}\n", category, LogLevelToString(level), formatted);
+    StopFortniteLogs();
 }
 
 #define LogStartup     "LogStartup"
@@ -53,7 +43,6 @@ void UELog(const char* category, LogLevel level, const std::string& format, Args
 #define LogGameplay    "LogGameplay"
 #define LogWorld       "LogWorld"
 #define LogInit        "LogInit"
-
 
 #define LogInit        LogStartup
 #define LogHooks       LogGameplay
