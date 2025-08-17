@@ -75,8 +75,8 @@ namespace Abilities {
 
 
     void HookAll() {
-        Hooking::VFT((void**)GetVFT(UFortAbilitySystemComponentAthena::StaticClass()->DefaultObject), 0xFA, InternalServerTryActivateAbility);
-		Hooking::VFT((void**)GetVFT(UFortAbilitySystemComponent::StaticClass()->DefaultObject), 0xFA, InternalServerTryActivateAbility);
-		Hooking::VFT((void**)GetVFT(UAbilitySystemComponent::StaticClass()->DefaultObject), 0xFA, InternalServerTryActivateAbility);
+        Hooking::VFT(UFortAbilitySystemComponentAthena::GetDefaultObj()->VTable, 0xFA, InternalServerTryActivateAbility);
+		Hooking::VFT(UFortAbilitySystemComponent::GetDefaultObj()->VTable, 0xFA, InternalServerTryActivateAbility);
+		Hooking::VFT(UAbilitySystemComponent::GetDefaultObj()->VTable, 0xFA, InternalServerTryActivateAbility);
     }
 }

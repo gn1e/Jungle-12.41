@@ -1,5 +1,4 @@
 #pragma once
-#include "../Abilities/Abilities.h"
 
 static void* (*ApplyCharacterCustomization)(void*, void*) = decltype(ApplyCharacterCustomization)(ImageBase(0x2363ff0));
 void ServerAcknowledgePossesion(AFortPlayerController* Controller, APawn* Pawn)
@@ -13,8 +12,6 @@ void ServerReadyToStartMatch(AFortPlayerControllerAthena* PC)
 {
     auto PlayerState = (AFortPlayerStateAthena*)PC->PlayerState;
     
-    Abilities::GrantAbilities(PC);
-
     PlayerState->SeasonLevelUIDisplay = PC->XPComponent->CurrentLevel;
     PlayerState->OnRep_SeasonLevelUIDisplay();
 

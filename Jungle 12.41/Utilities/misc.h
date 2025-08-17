@@ -45,7 +45,7 @@ inline void* GetVFT(UObject* Object) {
 
 namespace Misc
 {
-    void HookALL()
+    void HookAll()
     {
         Hooking::Hook(ImageBase(0x45c9d90), GetNetMode, nullptr);
         Hooking::Hook(ImageBase(0x3eb6780), GetNetMode, nullptr);

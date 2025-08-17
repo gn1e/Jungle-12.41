@@ -18,7 +18,7 @@ DWORD WINAPI MainThread(LPVOID)
 
     // Hooking
     GameMode::HookAll();
-    Misc::HookALL();
+    Misc::HookAll();
     Controller::HookAll();
     Abilities::HookAll();
 

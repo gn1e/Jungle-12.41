@@ -1,4 +1,5 @@
 #pragma once
+#include "../Abilities/Abilities.h"
 
 bool ReadyToStartMatch(AFortGameModeAthena* GameMode)
 {
@@ -88,6 +89,10 @@ APawn* SpawnDefaultPawnFor(AGameMode* GameMode, AFortPlayerController* NewPlayer
 {
     if (NewPlayer && SpawnLocation)
     {
+        AFortPlayerControllerAthena* PC = (AFortPlayerControllerAthena*)NewPlayer;
+
+        Abilities::GrantAbilities(PC);
+        
         FTransform Transform = SpawnLocation->GetTransform();
         return GameMode->SpawnDefaultPawnAtTransform(NewPlayer, Transform);
     }
