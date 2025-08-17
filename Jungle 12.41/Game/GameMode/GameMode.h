@@ -87,17 +87,13 @@ bool ReadyToStartMatch(AFortGameModeAthena* GameMode)
 
 APawn* SpawnDefaultPawnFor(AGameMode* GameMode, AFortPlayerController* NewPlayer, AActor* SpawnLocation)
 {
-    if (NewPlayer && SpawnLocation)
-    {
-        AFortPlayerControllerAthena* PC = (AFortPlayerControllerAthena*)NewPlayer;
+    if (NewPlayer->Pawn)
+        return 0;
 
-        Abilities::GrantAbilities(PC);
-        
-        FTransform Transform = SpawnLocation->GetTransform();
-        return GameMode->SpawnDefaultPawnAtTransform(NewPlayer, Transform);
-    }
-
-    return nullptr;
+    AFortPlayerControllerAthena* PC = (AFortPlayerControllerAthena*)NewPlayer;
+    AActor* StartSpot = GameMode->FindPlayerStart(NewPlayer, L""); //this is better than the arg since some gamemodes return the default arg if yk yk
+    FTransform Transform = StartSpot->GetTransform();
+    return GameMode->SpawnDefaultPawnAtTransform(NewPlayer, Transform);
 }
 
 namespace GameMode

@@ -36,7 +36,7 @@ namespace Abilities {
 	void GrantAbilities(AFortPlayerControllerAthena* PC)
 	{
 		if (!PC) return;
-		static UFortAbilitySet* AbilitySet = UObject::FindObject<UFortAbilitySet>("GAS_AthenaPlayer.GAS_AthenaPlayer");
+		static UFortAbilitySet* AbilitySet = StaticFindObject<UFortAbilitySet>(L"/Game/Abilities/Player/Generic/Traits/DefaultPlayer/GAS_AthenaPlayer.GAS_AthenaPlayer");
 		if (AbilitySet) {
 			for (int i = 0; i < AbilitySet->GameplayAbilities.Num(); i++)
 			{
