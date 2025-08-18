@@ -1,3 +1,3 @@
 #pragma once
 
-bool LateGame = false;
+bool LateGame = true;

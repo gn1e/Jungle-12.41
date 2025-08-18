@@ -203,6 +203,12 @@ void LateGameAircraftThread(FVector BattleBusLocation)
 
 }
 
+template<typename T>
+T* GetDefaultObject()
+{
+    return (T*)T::StaticClass()->DefaultObject;
+}
+
 namespace Misc
 {
     void HookAll()

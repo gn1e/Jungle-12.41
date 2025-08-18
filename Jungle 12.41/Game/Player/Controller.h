@@ -2,6 +2,7 @@
 #include "../Inventory/Inventory.h"
 #include "../ABuildingSMActor/Looting.h"
 #include "../../Globals.h"
+#include "../../Utilities/misc.h"
 
 // static void* (*ApplyCharacterCustomization)(void*, void*) = decltype(ApplyCharacterCustomization)(ImageBase(0x2363ff0)); this is just bad btw
 void ServerAcknowledgePossesion(AFortPlayerController* Controller, APawn* Pawn)
@@ -41,10 +42,17 @@ inline void (*ServerLoadingScreenDroppedOG)(AFortPlayerControllerAthena* PC);
 inline void ServerLoadingScreenDropped(AFortPlayerControllerAthena* PC)
 {
 	AFortPlayerStateAthena* PlayerState = (AFortPlayerStateAthena*)PC->PlayerState;
+	AFortGameModeAthena* GameMode = (AFortGameModeAthena*)UWorld::GetWorld()->AuthorityGameMode;
 	AFortPlayerPawn* Pawn = (AFortPlayerPawn*)PC->Pawn;
 
 	UFortKismetLibrary::UpdatePlayerCustomCharacterPartsVisualization(PlayerState);
 	PlayerState->OnRep_CharacterData();
+
+	for (int i = 0; i < GameMode->StartingItems.Num(); i++)
+	{
+		auto& Item = GameMode->StartingItems[i].Item;
+		Inventory::GiveItem(PC, Item, GameMode->StartingItems[i].Count, 0);
+	}
 
 	UAthenaPickaxeItemDefinition* PickaxeItemDef;
 	FFortAthenaLoadout& CosmecticLoadoutPC = PC->CosmeticLoadoutPC;
@@ -311,16 +319,22 @@ void ServerSetInAircraft(AFortPlayerStateAthena* PlayerState, bool bNewInAircraf
 	{
 		auto GameState = (AFortGameStateAthena*)UEngine::GetEngine()->GameViewport->World->GameState;
 		auto GameMode = (AFortGameModeAthena*)UEngine::GetEngine()->GameViewport->World->AuthorityGameMode;
-		FVector BattleBusLocation = GameMode->SafeZoneLocations[3];
-		BattleBusLocation.Z += 15000;
 		auto Aircraft = GameState->GetAircraft(0);
+		FVector Location = GameMode->SafeZoneLocations[4];
 
 
 		if (Aircraft)
 		{
-			//Aircraft->FlightInfo.FlightSpeed = ;
-			Aircraft->FlightInfo.FlightStartLocation = FVector_NetQuantize100(BattleBusLocation);
-			Aircraft->ExitLocation = BattleBusLocation;
+			Location.Z = 19000;
+			FAircraftFlightInfo& Flight = Aircraft->FlightInfo;
+			Flight.FlightSpeed = 0.01f;
+			Flight.FlightStartLocation = (FVector_NetQuantize100)Location;
+			Flight.TimeTillFlightEnd = 10.f;
+			Flight.TimeTillDropEnd = 10.f;
+			Flight.TimeTillDropStart = 1.f;
+			const float CurrentTime = GetDefaultObject<UGameplayStatics>()->GetTimeSeconds(UWorld::GetWorld());
+			Aircraft->DropStartTime = CurrentTime + 5.f;
+			Aircraft->DropEndTime = CurrentTime + 7.f;
 			GameState->bAircraftIsLocked = true;
 		}
 
@@ -330,7 +344,7 @@ void ServerSetInAircraft(AFortPlayerStateAthena* PlayerState, bool bNewInAircraf
 			GivenLootPlayers.Add(PC);
 		}
 
-		std::thread(LateGameAircraftThread, BattleBusLocation).detach();
+		std::thread(LateGameAircraftThread, Location).detach();
 
 	}
 
