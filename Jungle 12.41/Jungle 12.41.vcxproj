@@ -112,7 +112,6 @@
       <PreprocessorDefinitions>_DEBUG;CPPDYNAMICLIBRARYTEMPLATE_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
-      <AdditionalIncludeDirectories>./Dependencies;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -182,8 +181,11 @@
   <ItemGroup>
     <ClInclude Include="Dependencies\MinHook.h" />
     <ClInclude Include="Game\Abilities\Abilities.h" />
+    <ClInclude Include="Game\ABuildingSMActor\Looting.h" />
     <ClInclude Include="Game\GameMode\GameMode.h" />
+    <ClInclude Include="Game\Inventory\Inventory.h" />
     <ClInclude Include="Game\Player\Controller.h" />
+    <ClInclude Include="Globals.h" />
     <ClInclude Include="includes.h" />
     <ClInclude Include="Utilities\hooks.h" />
     <ClInclude Include="SDK\SDK.hpp" />

@@ -21,6 +21,8 @@ DWORD WINAPI MainThread(LPVOID)
     Misc::HookAll();
     Controller::HookAll();
     Abilities::HookAll();
+    Inventory::HookAll();
+    Looting::HookAll();
 
     MH_EnableHook(MH_ALL_HOOKS);
     

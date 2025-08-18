@@ -5,6 +5,10 @@ using namespace SDK;
 static void (*ServerReplicateActors)(void*) = decltype(ServerReplicateActors)(ImageBase(0x1023F60));
 static void* (*StaticFindObjectOG)(UClass* Class, UObject* Package, const wchar_t* OrigInName, bool ExactClass) = decltype(StaticFindObjectOG)(ImageBase(0x2E1C4B0));
 static void* (*StaticLoadObjectOG)(UClass* Class, UObject* InOuter, const TCHAR* Name, const TCHAR* Filename, uint32_t LoadFlags, UObject* Sandbox, bool bAllowObjectReconciliation, void*) = decltype(StaticLoadObjectOG)(ImageBase(0x2E1D7A0));
+static FVector* (*PickSupplyDropLocationOG)(AFortAthenaMapInfo* MapInfo, FVector* outLocation, __int64 Center, float Radius) = decltype(PickSupplyDropLocationOG)(__int64(GetModuleHandleA(0)) + 0x18848f0);
+TArray<FVector> PickedllamaLocations;
+TArray<APlayerController*> GivenLootPlayers;
+
 // NetDriver Hooks
 void (*TickFlushOG)(UNetDriver* Driver);
 void TickFlush(UNetDriver* Driver)
@@ -69,6 +73,134 @@ static inline T* StaticLoadObject(const std::string& Name)
     }
 
     return Object;
+}
+
+template<typename T>
+inline T* Cast(UObject* Object)
+{
+    if (!Object || !Object->IsA(T::StaticClass()))
+        return nullptr;
+    return (T*)Object;
+}
+
+inline FQuat RotatorToQuat(FRotator Rotation)
+{
+    FQuat Quat;
+    const float DEG_TO_RAD = 3.14159f / 180.0f;
+    const float DIVIDE_BY_2 = DEG_TO_RAD / 2.0f;
+
+    float SP = sin(Rotation.Pitch * DIVIDE_BY_2);
+    float CP = cos(Rotation.Pitch * DIVIDE_BY_2);
+    float SY = sin(Rotation.Yaw * DIVIDE_BY_2);
+    float CY = cos(Rotation.Yaw * DIVIDE_BY_2);
+    float SR = sin(Rotation.Roll * DIVIDE_BY_2);
+    float CR = cos(Rotation.Roll * DIVIDE_BY_2);
+
+    Quat.X = CR * SP * SY - SR * CP * CY;
+    Quat.Y = -CR * SP * CY - SR * CP * SY;
+    Quat.Z = CR * CP * SY - SR * SP * CY;
+    Quat.W = CR * CP * CY + SR * SP * SY;
+
+    return Quat;
+}
+
+template <typename _It>
+static _It* GetInterface(UObject* Object)
+{
+    return ((_It * (*)(UObject*, UClass*)) (ImageBase(0x2E0D910)))(Object, _It::StaticClass());
+}
+
+template<typename T>
+inline T* SpawnActor(FVector Loc, FRotator Rot = FRotator(), AActor* Owner = nullptr, SDK::UClass* Class = T::StaticClass(), ESpawnActorCollisionHandlingMethod Handle = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn)
+{
+    FTransform Transform{};
+    Transform.Scale3D = FVector{ 1,1,1 };
+    Transform.Translation = Loc;
+    Transform.Rotation = RotatorToQuat(Rot);
+
+    return (T*)UGameplayStatics::FinishSpawningActor(UGameplayStatics::BeginDeferredActorSpawnFromClass(UWorld::GetWorld(), Class, Transform, Handle, Owner), Transform);
+}
+
+AFortPickupAthena* SpawnPickup(UFortItemDefinition* ItemDef, int OverrideCount, int LoadedAmmo, FVector Loc, EFortPickupSourceTypeFlag SourceType, EFortPickupSpawnSource Source, AFortPawn* Pawn = nullptr)
+{
+    auto SpawnedPickup = SpawnActor<AFortPickupAthena>(Loc, FRotator{}, nullptr, AFortPickupAthena::StaticClass());
+    SpawnedPickup->bRandomRotation = true;
+
+    auto& PickupEntry = SpawnedPickup->PrimaryPickupItemEntry;
+    PickupEntry.ItemDefinition = ItemDef;
+    PickupEntry.Count = OverrideCount;
+    PickupEntry.LoadedAmmo = LoadedAmmo;
+    PickupEntry.ReplicationKey++;
+    SpawnedPickup->OnRep_PrimaryPickupItemEntry();
+    SpawnedPickup->PawnWhoDroppedPickup = Pawn;
+
+    SpawnedPickup->TossPickup(Loc, Pawn, -1, true, false, SourceType, Source);
+
+    SpawnedPickup->SetReplicateMovement(true);
+    SpawnedPickup->MovementComponent = (UProjectileMovementComponent*)UGameplayStatics::GetDefaultObj()->SpawnObject(UProjectileMovementComponent::StaticClass(), SpawnedPickup);
+
+    if (SourceType == EFortPickupSourceTypeFlag::Container)
+    {
+        SpawnedPickup->bTossedFromContainer = true;
+        SpawnedPickup->OnRep_TossedFromContainer();
+    }
+
+    return SpawnedPickup;
+}
+
+FVector PickSupplyDropLocation(AFortAthenaMapInfo* MapInfo, FVector Center, float Radius)
+{
+    if (!PickSupplyDropLocationOG)//if this happens then ggs
+        return FVector(0, 0, 0);
+
+    const float MinDistance = 10000.0f; //idk whats the best distance
+
+    for (int i = 0; i < 20; i++)
+    {
+        FVector loc = FVector(0, 0, 0);
+        PickSupplyDropLocationOG(MapInfo, &loc, (__int64)&Center, Radius);
+
+        bool bTooClose = false;
+        for (const auto& other : PickedllamaLocations)
+        {
+            float dx = loc.X - other.X;
+            float dy = loc.Y - other.Y;
+            float dz = loc.Z - other.Z;
+
+            float distSquared = dx * dx + dy * dy + dz * dz;
+
+            if (distSquared < MinDistance * MinDistance)
+            {
+                bTooClose = true;
+                break;
+            }
+        }
+
+        if (!bTooClose)
+        {
+            PickedllamaLocations.Add(loc);
+            return loc;
+        }
+    }
+
+    return FVector(0, 0, 0);
+}
+
+void LateGameAircraftThread(FVector BattleBusLocation)
+{
+    auto GameState = (AFortGameStateAthena*)UWorld::GetWorld()->GameState;
+    auto GameMode = (AFortGameModeAthena*)UWorld::GetWorld()->AuthorityGameMode;
+
+    Sleep(70);// we gotta test this vps side to get the right timing
+
+    GameState->bAircraftIsLocked = false;
+
+    GameMode->OnAircraftExitedDropZone(GameState->GetAircraft(0));
+
+    GameState->GamePhase = EAthenaGamePhase::SafeZones;
+
+    GameState->SafeZonesStartTime = 1;
+
 }
 
 namespace Misc

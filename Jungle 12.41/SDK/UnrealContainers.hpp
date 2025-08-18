@@ -316,12 +316,37 @@ namespace UC
 			}
 		}
 
+		inline bool RemoveSingle(const int Index)
+		{
+			if (Index < NumElements)
+			{
+				if (Index != NumElements - 1)
+					Data[Index] = Data[NumElements - 1];
+
+				--NumElements;
+
+				return true;
+			}
+			return false;
+		}
+
 		inline void Clear()
 		{
 			NumElements = 0;
 
 			if (!Data)
 				memset(Data, 0, NumElements * ElementSize);
+		}
+
+		template<typename T>
+		bool Contains(const T& Item)
+		{
+			for (int i = 0; i < this->Num(); ++i)
+			{
+				if ((*this)[i] == Item)
+					return true;
+			}
+			return false;
 		}
 
 	public:
@@ -588,7 +613,7 @@ namespace UC
 	public:
 		using ElementType = TPair<KeyElementType, ValueElementType>;
 
-	private:
+	public:
 		TSet<ElementType> Elements;
 
 	private:

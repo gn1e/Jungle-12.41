@@ -8,6 +8,14 @@
 #include <string>
 #include <fstream>
 #include <mutex>
+#include <vector>
+#include <map>
+#include <algorithm>
+#include <random>
+#include <unordered_set>
+#include <cstdlib>
+#include <ctime>   
+
 
 #include "Dependencies/MinHook.h"
 #include "SDK/SDK.hpp"
@@ -19,3 +27,5 @@
 #include "Game/GameMode/GameMode.h"
 #include "Game/Player/Controller.h"
 #include "Game/Abilities/Abilities.h"
+#include "Game/Inventory/Inventory.h"
+#include "Game/ABuildingSMActor/Looting.h"
